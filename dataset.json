@@ -1,0 +1,298 @@
+[
+  {
+    "analysis": {
+      "title": "Faraday's Law of Induction",
+      "category": "physics (electromagnetism)",
+      "description": "Demonstrates that a changing magnetic field within a closed loop induces an electromotive force (EMF).",
+      "formula": "EMF = -N * (ΔΦ / Δt)",
+      "duration": 75,
+      "elements": ["coil_loop", "galvanometer", "magnet_bar", "field_lines", "electrons", "light_bulb"],
+      "process_flow": [
+        {
+          "scene": "Apparatus Setup",
+          "time_start": 0,
+          "time_end": 15,
+          "elements_involved": ["coil_loop", "galvanometer", "light_bulb"],
+          "description": "A copper coil is connected to a meter and a bulb. No power source is attached."
+        },
+        {
+          "scene": "Static Field (No Induction)",
+          "time_start": 15,
+          "time_end": 25,
+          "elements_involved": ["magnet_bar", "field_lines"],
+          "description": "A magnet with visible field lines sits stationary near the coil. No current flows."
+        },
+        {
+          "scene": "Slow Entry (Small Current)",
+          "time_start": 25,
+          "time_end": 45,
+          "elements_involved": ["magnet_bar", "galvanometer", "light_bulb"],
+          "description": "The magnet moves slowly into the coil. The needle moves slightly; the bulb glows dimly."
+        },
+        {
+          "scene": "Rapid Exit (Large Current)",
+          "time_start": 45,
+          "time_end": 60,
+          "elements_involved": ["magnet_bar", "galvanometer", "light_bulb"],
+          "description": "The magnet is pulled out quickly. The needle spikes in the opposite direction; the bulb flashes brightly."
+        },
+        {
+          "scene": "Polarity Reversal",
+          "time_start": 60,
+          "time_end": 75,
+          "elements_involved": ["magnet_bar", "galvanometer"],
+          "description": "Flipping the magnet reverses the direction of the induced current (Lenz's Law implications)."
+        }
+      ],
+      "visual_details": {
+        "field_lines_appearance": "Translucent cyan curves emerging from N pole to S pole",
+        "coil_appearance": "Tightly wound copper helix",
+        "galvanometer_appearance": "Analog dial with needle resting at center zero"
+      }
+    },
+    "objects": [
+      {
+        "id": "coil",
+        "type": "asset",
+        "asset": "copper_coil_side_view",
+        "x": 400,
+        "y": 300,
+        "scale": 2.0
+      },
+      {
+        "id": "magnet",
+        "type": "asset",
+        "asset": "bar_magnet",
+        "x": 100,
+        "y": 300,
+        "scale": 1.2,
+        "label": "N ----- S"
+      },
+      {
+        "id": "field_lines",
+        "type": "image",
+        "asset": "magnetic_field_overlay",
+        "x": 100,
+        "y": 300,
+        "scale": 1.5,
+        "opacity": 0.5
+      },
+      {
+        "id": "meter",
+        "type": "gauge",
+        "x": 400,
+        "y": 500,
+        "min": -10,
+        "max": 10,
+        "value": 0,
+        "label": "Current (I)"
+      },
+      {
+        "id": "bulb",
+        "type": "asset",
+        "asset": "lightbulb_off",
+        "x": 550,
+        "y": 500,
+        "scale": 0.8
+      }
+    ],
+    "animations": [
+      { "target": "coil", "type": "fade_in", "start": 0, "duration": 2 },
+      { "target": "meter", "type": "fade_in", "start": 2, "duration": 2 },
+      { "target": "magnet", "type": "slide_in", "start": 10, "duration": 5, "fromX": -100, "toX": 100 },
+      { "target": "field_lines", "type": "follow", "master": "magnet", "start": 10, "duration": 65 },
+      { "target": "magnet", "type": "move", "start": 25, "duration": 10, "toX": 350, "toY": 300 },
+      { "target": "meter", "type": "animate_value", "start": 25, "duration": 10, "values": [0, 3, 0] },
+      { "target": "bulb", "type": "glow", "start": 26, "duration": 8, "color": "#fbbf24", "intensity": 0.3 },
+      { "target": "meter", "type": "set_value", "start": 35, "duration": 10, "value": 0, "description": "No change in flux = No current" },
+      { "target": "magnet", "type": "move", "start": 45, "duration": 3, "toX": 100, "toY": 300 },
+      { "target": "meter", "type": "animate_value", "start": 45, "duration": 3, "values": [0, -9, 0] },
+      { "target": "bulb", "type": "glow", "start": 45, "duration": 2, "color": "#fbbf24", "intensity": 1.0 },
+      { "target": "magnet", "type": "flip_horizontal", "start": 60, "duration": 2 }
+    ],
+    "stages": [
+      {"title": "Circuit Check", "start": 0, "end": 15},
+      {"title": "Magnetic Flux Introduction", "start": 15, "end": 25},
+      {"title": "Slow Induction", "start": 25, "end": 45, "description": "Low EMF generated"},
+      {"title": "Rapid Induction", "start": 45, "end": 60, "description": "High EMF generated due to fast Δt"},
+      {"title": "Lenz's Law", "start": 60, "end": 75}
+    ],
+    "narration": "This is Faraday's Law of Induction. We have a copper coil connected to a meter and a bulb, but no battery. Watch what happens when we introduce a magnetic field. When the magnet is stationary, nothing happens—electricity requires *change*. Now, watch as we push the magnet in slowly. The magnetic field passing through the coil changes, inducing a small current, lighting the bulb dimly. But if we pull it out quickly? The change is rapid! This creates a much stronger voltage, spiking the meter and flashing the bulb brightly. The direction of movement also dictates the direction of the current."
+  },
+  {
+    "analysis": {
+      "title": "Projectile Motion: Vector Analysis",
+      "category": "physics",
+      "description": "A detailed breakdown of 2D kinematics showing how horizontal velocity remains constant while vertical velocity changes due to gravity.",
+      "formula": "y = y₀ + v₀y*t - 0.5*g*t² | Vx = constant",
+      "duration": 90,
+      "elements": ["cannon", "cannonball", "ground", "vector_vx", "vector_vy", "vector_total", "trajectory_line", "target"],
+      "process_flow": [
+        {
+          "scene": "Setup & Launch",
+          "time_start": 0,
+          "time_end": 15,
+          "elements_involved": ["cannon", "cannonball", "target"],
+          "description": "A cannon angles at 45 degrees. The target is placed at calculated range."
+        },
+        {
+          "scene": "Vector Decomposition",
+          "time_start": 15,
+          "time_end": 30,
+          "elements_involved": ["cannonball", "vector_vx", "vector_vy"],
+          "description": "Before firing, the launch velocity is split into Horizontal (Vx) and Vertical (Vy) components."
+        },
+        {
+          "scene": "The Ascent",
+          "time_start": 30,
+          "time_end": 55,
+          "elements_involved": ["cannonball", "vector_vx", "vector_vy", "trajectory_line"],
+          "description": "The ball rises. Vx stays the same size. Vy shrinks as gravity opposes it."
+        },
+        {
+          "scene": " The Apex",
+          "time_start": 55,
+          "time_end": 65,
+          "elements_involved": ["cannonball", "vector_vy"],
+          "description": "At the peak height, vertical velocity is zero. The ball is momentarily moving purely horizontally."
+        },
+        {
+          "scene": "The Descent & Impact",
+          "time_start": 65,
+          "time_end": 90,
+          "elements_involved": ["cannonball", "vector_vy", "target"],
+          "description": "Gravity accelerates the ball downward. Vy grows larger in the negative direction until impact."
+        }
+      ],
+      "visual_details": {
+        "cannon_appearance": "Classic black iron cannon on wooden wheels, pixel style",
+        "trajectory_appearance": "Dotted white line tracing the path",
+        "vector_colors": "Vx = Blue, Vy = Red, Vtotal = Green"
+      }
+    },
+    "objects": [
+      {
+        "id": "ground",
+        "type": "rect",
+        "x": 0,
+        "y": 550,
+        "width": 800,
+        "height": 50,
+        "fill": "#2d3436",
+        "stroke": "#000000"
+      },
+      {
+        "id": "cannon",
+        "type": "asset",
+        "asset": "cannon",
+        "x": 100,
+        "y": 500,
+        "scale": 1.5,
+        "rotation": -45
+      },
+      {
+        "id": "cannonball",
+        "type": "circle",
+        "x": 100,
+        "y": 500,
+        "radius": 10,
+        "fill": "#000000",
+        "label": "Mass (m)"
+      },
+      {
+        "id": "target",
+        "type": "asset",
+        "asset": "target_board",
+        "x": 700,
+        "y": 500,
+        "scale": 1.0
+      },
+      {
+        "id": "vec_vx",
+        "type": "arrow",
+        "x": 100,
+        "y": 500,
+        "points": [0, 0, 80, 0],
+        "stroke": "#3b82f6",
+        "strokeWidth": 4,
+        "label": "Vx"
+      },
+      {
+        "id": "vec_vy",
+        "type": "arrow",
+        "x": 100,
+        "y": 500,
+        "points": [0, 0, 0, -80],
+        "stroke": "#ef4444",
+        "strokeWidth": 4,
+        "label": "Vy"
+      }
+    ],
+    "animations": [
+      { "target": "cannon", "type": "fade_in", "start": 0, "duration": 2 },
+      { "target": "ground", "type": "fade_in", "start": 0, "duration": 1 },
+      { "target": "target", "type": "fade_in", "start": 2, "duration": 1 },
+      { "target": "cannon", "type": "rotate", "start": 5, "duration": 5, "angle": -45, "origin": [100, 520] },
+      { "target": "vec_vx", "type": "fade_in", "start": 16, "duration": 2 },
+      { "target": "vec_vy", "type": "fade_in", "start": 18, "duration": 2 },
+      { 
+        "target": "cannonball", 
+        "type": "physics", 
+        "motion": "projectile", 
+        "start": 30, 
+        "duration": 50, 
+        "params": {
+          "startX": 100,
+          "startY": 500,
+          "velocityX": 12,
+          "velocityY": -12,
+          "gravity": 0.4
+        }
+      },
+      { 
+        "target": "vec_vx", 
+        "type": "follow", 
+        "master": "cannonball", 
+        "offsetX": 0, 
+        "offsetY": 0, 
+        "start": 30, 
+        "duration": 50 
+      },
+      { 
+        "target": "vec_vy", 
+        "type": "follow", 
+        "master": "cannonball", 
+        "offsetX": 0, 
+        "offsetY": 0, 
+        "start": 30, 
+        "duration": 50 
+      },
+      {
+        "target": "vec_vy",
+        "type": "resize_arrow",
+        "start": 30,
+        "duration": 25,
+        "startLength": 80,
+        "endLength": 0,
+        "description": "Vy shrinks to zero at apex"
+      },
+      {
+        "target": "vec_vy",
+        "type": "resize_arrow",
+        "start": 55,
+        "duration": 25,
+        "startLength": 0,
+        "endLength": -80,
+        "description": "Vy grows downwards during fall"
+      }
+    ],
+    "stages": [
+      {"title": "Initialization", "start": 0, "end": 15, "description": "Setting launch angle"},
+      {"title": "Vector Split", "start": 15, "end": 30, "description": "Analyzing X and Y components"},
+      {"title": "Ascent (Gravity works against Vy)", "start": 30, "end": 55, "description": "Speed decreases vertically"},
+      {"title": "Apex (Vy = 0)", "start": 55, "end": 65, "description": "Maximum height reached"},
+      {"title": "Descent (Gravity aids Vy)", "start": 65, "end": 90, "description": "Speed increases vertically"}
+    ],
+    "narration": "Let's analyze projectile motion. We begin by setting our cannon to a 45-degree angle. Before firing, notice how the launch force isn't just one number; it's composed of horizontal velocity, V-X in blue, and vertical velocity, V-Y in red. As the ball fires, watch the vectors. The blue horizontal arrow never changes length because gravity doesn't act sideways. However, the red vertical arrow shrinks as the ball rises, fighting gravity. At the exact peak, or apex, the red arrow disappears—vertical velocity is zero. Then, as it falls, gravity accelerates it downward, and the red arrow grows again until impact."
+  }
+]

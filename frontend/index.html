@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesseract - Modern Learning Studio</title>
+    <!-- PixiJS -->
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+    <!-- Collision Manager -->
+    <script src="/frontend/js/collision-manager.js"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-app: #f8fafc;
+            --bg-panel: #ffffff;
+            --bg-canvas: #0f172a; /* Keep dark for contrast with visualizations */
+            --primary: #0ea5e9;
+            --primary-hover: #0284c7;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-green: #22c55e;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* App-like feel */
+        }
+
+        /* HEADER */
+        .app-header {
+            height: 60px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            justify-content: space-between;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .app-logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-green));
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .app-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+        .app-subtitle {
+             color: var(--text-muted);
+             font-size: 0.85rem;
+             margin-left: 12px;
+             border-left: 1px solid var(--border);
+             padding-left: 12px;
+        }
+
+        /* LAYOUT */
+        .workspace {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* PANELS */
+        .panel {
+            background: var(--bg-panel);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* LEFT SIDEBAR - INPUT & TOOLS */
+        .sidebar-left {
+            width: 320px;
+            flex-shrink: 0;
+            padding: 24px;
+            gap: 24px;
+            overflow-y: auto;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .input-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        #promptInput {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background: #f1f5f9;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        #promptInput:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        #generateBtn {
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        #generateBtn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        #generateBtn:active { transform: translateY(0); }
+        #generateBtn:disabled { opacity: 0.7; cursor: wait; }
+
+        .typing-indicator {
+            font-size: 0.75rem;
+            color: var(--primary);
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .typing-indicator.active { opacity: 1; }
+
+        .style-selector {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+        .style-btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.8rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .style-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* CENTER - CANVAS */
+        .stage-center {
+            flex: 1;
+            min-width: 0; /* Prevent flex overflow */
+            position: relative;
+        }
+
+        .canvas-card {
+            height: 100%;
+            background: var(--bg-canvas);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #1e293b;
+        }
+
+        .canvas-header {
+            height: 60px;
+            background: rgba(30, 41, 59, 0.8);
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            backdrop-filter: blur(8px);
+        }
+        
+        #animTitle {
+            color: #f8fafc;
+            font-weight: 500;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-control {
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-control:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .btn-control.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        #canvas-container {
+            flex: 1;
+            background: var(--bg-canvas); /* Matches Pixi */
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        .canvas-footer {
+            background: rgba(30, 41, 59, 0.9);
+            border-top: 1px solid #334155;
+            padding: 16px 20px;
+        }
+
+        .timeline-bar {
+            height: 6px;
+            background: #334155;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent-green));
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .playback-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        #currentStage { color: var(--accent-green); font-weight: 500; }
+
+        /* RIGHT SIDEBAR - INFO */
+        .sidebar-right {
+            width: 380px;
+            flex-shrink: 0;
+            gap: 20px;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-card {
+            background: var(--bg-panel);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+        .info-card.scrollable {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .card-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+        .tag.blue { background: #e0f2fe; color: #0284c7; }
+        .tag.purple { background: #f3e8ff; color: #7e22ce; }
+        .tag.orange { background: #ffedd5; color: #c2410c; }
+
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+        
+        #formula {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            text-align: center;
+            color: #92400e;
+        }
+        
+        /* Stages List */
+        .stage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stage-item {
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+        .stage-item:hover {
+            background: #f1f5f9;
+            border-color: var(--border);
+        }
+        .stage-item.active {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            box-shadow: 0 2px 4px rgba(34, 197, 94, 0.1);
+        }
+        .stage-item.active h4 { color: #166534; }
+        
+        .stage-item h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+        .stage-item p {
+             font-size: 0.8rem;
+             color: var(--text-muted);
+        }
+
+        /* OVERLAYS */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .loading-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .empty-state {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+        .keyboard-hint {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .keyboard-hint.show { opacity: 1; }
+
+        .tooltip {
+            position: absolute;
+            background: #1e293b;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .workspace { flex-direction: column; overflow-y: auto; }
+            .sidebar-left, .sidebar-right { width: 100%; flex: none; overflow: visible; }
+            .stage-center { min-height: 500px; flex: none; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="app-header">
+        <div class="app-brand">
+            <div class="app-logo">T</div>
+            <div>
+                <div class="app-title">Tesseract</div>
+                <!-- <div class="app-subtitle">Modern Learning Studio</div> -->
+            </div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">v6.0 Enhanced</div>
+    </header>
+
+    <main class="workspace">
+        
+        <!-- Left Sidebar: Controls -->
+        <aside class="panel sidebar-left">
+            <div class="input-group">
+                <label class="input-label">
+                    Visual Style
+                </label>
+                <div class="style-selector">
+                    <button class="style-btn active" data-style="smooth">Smooth</button>
+                    <button class="style-btn" data-style="pixelated">Pixelated</button>
+                    <button class="style-btn" data-style="minimal">Minimal</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    Learning Concept
+                    <span id="typingIndicator" class="typing-indicator">Analyzing...</span>
+                </label>
+                <input type="text" id="promptInput" placeholder="e.g. Gravity, Photosynthesis, Derivatives..." autocomplete="off">
+            </div>
+
+            <button id="generateBtn">
+                <span>✨ Generate Visualization</span>
+            </button>
+
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
+                <div class="card-header" style="margin-bottom: 12px;">Tips</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+                    Try asking for complex processes like "cardiac cycle" or "neural networks". 
+                    <br><br>
+                    Spacebar to Pause<br>
+                    R to Reset
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center: Canvas -->
+        <section class="stage-center">
+            <div class="canvas-card">
+                <div class="canvas-header">
+                    <span id="animTitle">Ready to Learn</span>
+                    <div class="controls">
+                        <button class="btn-control" id="playBtn">▶ Play</button>
+                        <button class="btn-control" id="resetBtn">↺ Reset</button>
+                        <button class="btn-control" id="interactiveBtn" title="Toggle Interactive Mode">🖱️</button>
+                        <button class="btn-control" id="narrationBtn" title="Toggle Voice Narration">🔊</button>
+                    </div>
+                </div>
+                
+                <div id="canvas-container">
+                    <div class="empty-state" id="emptyState">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <p style="margin-top: 16px;">Waiting for concept...</p>
+                    </div>
+                    <div class="keyboard-hint" id="keyboardHint">
+                        Space: Play/Pause | R: Reset | ←/→: Frame | 1-5: Speed
+                    </div>
+                </div>
+
+                <div class="canvas-footer">
+                    <div class="timeline-bar" id="timelineBar">
+                        <div class="timeline-progress" id="timelineProgress"></div>
+                    </div>
+                    <div class="playback-info">
+                        <div>
+                            <span id="currentTime">0:00</span> / <span id="totalTime">0:30</span>
+                        </div>
+                        <span id="currentStage">Intro</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar: Info -->
+        <aside class="sidebar-right">
+            <!-- Analysis Panel -->
+            <div class="info-card">
+                <div class="card-header">AI Analysis</div>
+                <div class="tags" id="tags">
+                    <span class="tag">System Ready</span>
+                </div>
+                <div class="description" id="description">
+                    Visualizations will appear here. The AI explains concepts structurally and dynamically.
+                </div>
+                <div id="formula" style="display: none;"></div>
+                <div id="prerequisites" style="display: none; background: #fff7ed; padding: 10px; border-radius: 8px;">
+                    <strong style="color: #c2410c; font-size: 0.8rem;">Prerequisites:</strong>
+                    <div id="prerequisitesList" style="font-size: 0.8rem; color: #9a3412; margin-top: 4px;"></div>
+                </div>
+            </div>
+
+            <!-- Stages Panel -->
+            <div class="info-card scrollable">
+                <div class="card-header">Explanation Steps</div>
+                <div class="stage-list" id="stageList">
+                    <div class="stage-item">
+                        <h4>Waiting...</h4>
+                        <p>Steps will load here</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="spinner"></div>
+        <div style="font-weight: 500; font-size: 1.1rem; color: var(--text-main);">Thinking...</div>
+        <div id="loadingStep" style="color: var(--primary); font-size: 0.9rem;">Initializing...</div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+<script>
+// ==========================================
+// VOICE NARRATION
+// ==========================================
+class VoiceNarrator {
+    constructor() {
+        this.enabled = false;
+        this.synth = window.speechSynthesis;
+        this.voice = null;
+        this.utterance = null;
+        this.initVoices();
+    }
+    
+    initVoices() {
+        // Load voices
+        const loadVoices = () => {
+            const voices = this.synth.getVoices();
+            // Prefer English voices
+            this.voice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+        };
+        
+        loadVoices();
+        if (this.synth.onvoiceschanged !== undefined) {
+            this.synth.onvoiceschanged = loadVoices;
+        }
+    }
+    
+    speak(text) {
+        if (!this.enabled || !text) return;
+        
+        // Cancel any ongoing speech
+        this.stop();
+        
+        this.utterance = new SpeechSynthesisUtterance(text);
+        this.utterance.voice = this.voice;
+        this.utterance.rate = 0.9; // Slightly slower for clarity
+        this.utterance.pitch = 1.0;
+        this.utterance.volume = 1.0;
+        
+        this.synth.speak(this.utterance);
+        console.log('🔊 Narrating:', text.substring(0, 50) + '...');
+    }
+    
+    stop() {
+        if (this.synth.speaking) {
+            this.synth.cancel();
+        }
+    }
+    
+    toggle() {
+        this.enabled = !this.enabled;
+        if (!this.enabled) {
+            this.stop();
+        }
+        return this.enabled;
+    }
+}
+
+// ==========================================
+// ENHANCED ENGINE WITH PIXIJS
+// ==========================================
+class EnhancedEngine {
+    constructor(containerId) {
+        this.containerId = containerId;
+        this.app = null;
+        this.objects = new Map();
+        this.labels = new Map();
+        this.data = null;
+        this.collisionManager = null; // Will initialize after objects loaded
+        this.time = 0;
+        this.duration = 30;
+        this.playing = false;
+        this.interactive = false;
+        this.speed = 1;
+        this.style = 'smooth';
+        this.lastTime = 0;
+    }
+    
+    init() {
+        const container = document.getElementById(this.containerId);
+        if (!container) return;
+        
+        // Clear existing
+        if (this.app) {
+            this.app.destroy(true, true);
+        }
+        container.innerHTML = '';
+        
+        const rect = container.getBoundingClientRect();
+        this.width = rect.width || 800;
+        this.height = rect.height || 520;
+        
+        // Create PixiJS app with v7 API
+        this.app = new PIXI.Application({
+            width: this.width,
+            height: this.height,
+            backgroundColor: 0x0f172a,
+            antialias: this.style === 'smooth',
+            resolution: window.devicePixelRatio || 1,
+            autoDensity: true
+        });
+        
+        // Mount to container
+        container.appendChild(this.app.view);
+        
+        // Layers
+        this.bgLayer = new PIXI.Container();
+        this.objectLayer = new PIXI.Container();
+        this.mainLayer = new PIXI.Container();
+        this.labelLayer = new PIXI.Container();
+        
+        this.app.stage.addChild(this.bgLayer);
+        this.app.stage.addChild(this.objectLayer);
+        this.app.stage.addChild(this.mainLayer);
+        this.app.stage.addChild(this.labelLayer);
+        
+        console.log('✅ Enhanced Engine with PixiJS initialized', this.width, 'x', this.height);
+    }
+    
+    setStyle(style) {
+        this.style = style;
+        if (this.app && this.app.renderer) {
+            // Note: In PixiJS v7, antialias is set at creation and cannot be changed
+            console.log('Style changed to:', style);
+        }
+    }
+    
+    load(data) {
+        console.log('📦 Loading data:', data);
+        this.data = data;
+        this.duration = data.duration || 30;
+        this.time = 0;
+        
+        // Clear
+        this.objects.clear();
+        this.labels.clear();
+        this.bgLayer.removeChildren();
+        this.objectLayer.removeChildren();
+        this.mainLayer.removeChildren();
+        this.labelLayer.removeChildren();
+        
+        // Create objects with better handling
+        if (data.objects && Array.isArray(data.objects)) {
+            data.objects.forEach(obj => this.createObject(obj));
+        }
+        
+        // Set all invisible initially
+        this.objects.forEach(item => {
+            item.sprite.alpha = 0;
+        });
+        this.labels.forEach(label => label.alpha = 0);
+        
+        // Initialize collision manager and resolve overlaps
+        this.collisionManager = new CollisionManager(this);
+        this.collisionManager.detectAndResolve(this.objects, data.animations || []);
+        
+        console.log(`✅ Loaded ${this.objects.size} objects, ${data.animations?.length || 0} animations`);
+        
+        // Debug animations
+        if (!data.animations || data.animations.length === 0) {
+            console.warn('⚠️ No animations found in data!');
+        }
+    }
+    
+    createObject(obj) {
+        const x = (obj.x || 400) * (this.width / 800);
+        const y = (obj.y || 250) * (this.height / 500);
+        const scale = Math.min(this.width / 800, this.height / 500);
+        
+        let sprite = null;
+        
+        // Handle asset-based objects (NEW)
+        if (obj.type === 'asset' && obj.asset) {
+            const assetPath = `/frontend/assets/svg/${obj.asset}.svg`;
+            const assetScale = (obj.scale || 1.0) * scale;
+            
+            // Load SVG as sprite
+            sprite = PIXI.Sprite.from(assetPath);
+            sprite.anchor.set(0.5);
+            sprite.x = x;
+            sprite.y = y;
+            sprite.scale.set(assetScale);
+            sprite.rotation = (obj.rotation || 0) * Math.PI / 180;
+            sprite.alpha = 0;
+            
+            this.objectLayer.addChild(sprite);
+            this.objects.set(obj.id, {
+                sprite: sprite,
+                data: obj,
+                originalX: x,
+                originalY: y,
+                originalScale: assetScale
+            });
+            
+            // Add label if provided
+            if (obj.label) {
+                this.createLabel(obj.id, obj.label, x, y + 50 * scale);
+            }
+            
+            if (this.interactive) {
+                sprite.interactive = true;
+                sprite.buttonMode = true;
+                this.makeInteractive(sprite, obj);
+            }
+            return;
+        }
+        
+        // Handle shape-based objects (existing code)
+        let graphics = new PIXI.Graphics();
+        
+        // Parse color
+        const parseColor = (c) => {
+            if (!c) return 0x3b82f6;
+            if (typeof c === 'number') return c;
+            if (c.startsWith('#')) {
+                return parseInt(c.slice(1), 16);
+            }
+            return 0x3b82f6;
+        };
+        
+        const fill = parseColor(obj.fill);
+        const stroke = parseColor(obj.stroke);
+        const strokeWidth = (obj.strokeWidth || 0) * scale;
+        
+        switch (obj.type) {
+            case 'circle':
+                const radius = (obj.radius || 30) * scale;
+                graphics.beginFill(fill);
+                if (strokeWidth > 0) graphics.lineStyle(strokeWidth, stroke);
+                graphics.drawCircle(0, 0, radius);
+                graphics.endFill();
+                break;
+                
+            case 'ellipse':
+                const radiusX = (obj.radiusX || 50) * scale;
+                const radiusY = (obj.radiusY || 30) * scale;
+                graphics.beginFill(fill);
+                if (strokeWidth > 0) graphics.lineStyle(strokeWidth, stroke);
+                graphics.drawEllipse(0, 0, radiusX, radiusY);
+                graphics.endFill();
+                break;
+                
+            case 'rect':
+                const w = (obj.width || 60) * scale;
+                const h = (obj.height || 40) * scale;
+                const corner = (obj.cornerRadius || 0) * scale;
+                graphics.beginFill(fill);
+                if (strokeWidth > 0) graphics.lineStyle(strokeWidth, stroke);
+                if (corner > 0) {
+                    graphics.drawRoundedRect(-w/2, -h/2, w, h, corner);
+                } else {
+                    graphics.drawRect(-w/2, -h/2, w, h);
+                }
+                graphics.endFill();
+                break;
+                
+            case 'polygon':
+                if (obj.points && obj.points.length >= 6) {
+                    graphics.beginFill(fill);
+                    if (strokeWidth > 0) graphics.lineStyle(strokeWidth, stroke);
+                    const scaledPoints = obj.points.map((p, i) => 
+                        p * scale * (i % 2 === 0 ? this.width / 800 : this.height / 500)
+                    );
+                    graphics.drawPolygon(scaledPoints);
+                    graphics.endFill();
+                }
+                break;
+                
+            case 'line':
+                if (obj.points && obj.points.length >= 4) {
+                    graphics.lineStyle(strokeWidth || 2 * scale, fill);
+                    for (let i = 0; i < obj.points.length - 2; i += 2) {
+                        const x1 = obj.points[i] * scale;
+                        const y1 = obj.points[i + 1] * scale;
+                        const x2 = obj.points[i + 2] * scale;
+                        const y2 = obj.points[i + 3] * scale;
+                        if (i === 0) graphics.moveTo(x1, y1);
+                        graphics.lineTo(x2, y2);
+                    }
+                }
+                break;
+                
+            case 'arrow':
+                if (obj.points && obj.points.length >= 4) {
+                    const dx = obj.points[2] - obj.points[0];
+                    const dy = obj.points[3] - obj.points[1];
+                    const len = Math.sqrt(dx * dx + dy * dy) * scale;
+                    const angle = Math.atan2(dy, dx);
+                    
+                    graphics.lineStyle(strokeWidth || 3 * scale, fill);
+                    graphics.moveTo(0, 0);
+                    graphics.lineTo(len, 0);
+                    
+                    // Arrowhead
+                    const headLen = 12 * scale;
+                    const headAngle = Math.PI / 6;
+                    graphics.lineTo(len - headLen * Math.cos(headAngle), -headLen * Math.sin(headAngle));
+                    graphics.moveTo(len, 0);
+                    graphics.lineTo(len - headLen * Math.cos(headAngle), headLen * Math.sin(headAngle));
+                    
+                    graphics.rotation = angle;
+                }
+                break;
+                
+            case 'text':
+                const text = new PIXI.Text(obj.text || '', {
+                    fontFamily: obj.fontFamily || 'Arial',
+                    fontSize: (obj.fontSize || 20) * scale,
+                    fill: obj.fill || '#ffffff',
+                    align: 'center'
+                });
+                text.anchor.set(0.5);
+                text.x = x;
+                text.y = y;
+                text.alpha = 0;
+                this.labelLayer.addChild(text);
+                this.objects.set(obj.id, { 
+                    sprite: text, 
+                    data: obj,
+                    originalX: x,
+                    originalY: y,
+                    originalScale: 1
+                });
+                
+                if (this.interactive) {
+                    text.interactive = true;
+                    text.buttonMode = true;
+                    this.makeInteractive(text, obj);
+                }
+                return;
+        }
+        
+        // Create sprite from graphics
+        const texture = this.app.renderer.generateTexture(graphics);
+        sprite = new PIXI.Sprite(texture);
+        sprite.anchor.set(0.5);
+        sprite.x = x;
+        sprite.y = y;
+        sprite.alpha = 0;
+        
+        this.mainLayer.addChild(sprite);
+        
+        this.objects.set(obj.id, {
+            sprite: sprite,
+            data: obj,
+            originalX: x,
+            originalY: y,
+            originalScale: 1
+        });
+        
+        // Make interactive if enabled
+        if (this.interactive) {
+            sprite.interactive = true;
+            sprite.buttonMode = true;
+            this.makeInteractive(sprite, obj);
+        }
+        
+        // Create label
+        if (obj.label) {
+            this.createLabel(obj, x, y, scale);
+        }
+    }
+    
+    createLabel(obj, x, y, scale) {
+        const offsetY = ((obj.radius || obj.radiusY || obj.height/2 || 30) + 20) * scale;
+        
+        const label = new PIXI.Text(obj.label, {
+            fontFamily: 'Arial',
+            fontSize: 13 * scale,
+            fill: '#94a3b8',
+            align: 'center'
+        });
+        label.anchor.set(0.5);
+        label.x = x;
+        label.y = y + offsetY;
+        label.alpha = 0;
+        
+        this.labelLayer.addChild(label);
+        this.labels.set(obj.id, label);
+    }
+    
+    makeInteractive(sprite, obj) {
+        sprite.on('pointerover', () => {
+            sprite.scale.set(sprite.scale.x * 1.1, sprite.scale.y * 1.1);
+            this.showTooltip(obj.label || obj.id, sprite.x, sprite.y);
+        });
+        sprite.on('pointerout', () => {
+            sprite.scale.set(sprite.scale.x / 1.1, sprite.scale.y / 1.1);
+            this.hideTooltip();
+        });
+        sprite.on('click', () => {
+            console.log('Clicked:', obj);
+            // Could trigger additional info panel
+        });
+    }
+    
+    showTooltip(text, x, y) {
+        const tooltip = document.getElementById('tooltip');
+        tooltip.textContent = text;
+        tooltip.style.display = 'block';
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = (y - 40) + 'px';
+    }
+    
+    hideTooltip() {
+        document.getElementById('tooltip').style.display = 'none';
+    }
+    
+    update() {
+        if (!this.data || !this.data.animations) return;
+        
+        for (const anim of this.data.animations) {
+            const item = this.objects.get(anim.target);
+            if (!item) continue;
+            
+            const sprite = item.sprite;
+            const start = anim.start || 0;
+            const dur = anim.duration || 1;
+            
+            if (this.time < start) continue;
+            
+            const progress = Math.min(1, (this.time - start) / dur);
+            const eased = this.ease(progress, anim.easing);
+            
+            switch (anim.type) {
+                case 'fade_in':
+                    sprite.alpha = eased;
+                    const fadeLabel = this.labels.get(anim.target);
+                    if (fadeLabel) fadeLabel.alpha = eased;
+                    break;
+                    
+                case 'fade_out':
+                    sprite.alpha = 1 - eased;
+                    const fadeOutLabel = this.labels.get(anim.target);
+                    if (fadeOutLabel) fadeOutLabel.alpha = 1 - eased;
+                    break;
+                    
+                case 'move':
+                    if (progress < 1) {
+                        if (sprite.alpha < 1) sprite.alpha = 1;
+                        
+                        const toX = (anim.toX || anim.x || item.data.x || 400) * (this.width / 800);
+                        const toY = (anim.toY || anim.y || item.data.y || 250) * (this.height / 500);
+                        
+                        sprite.x = item.originalX + (toX - item.originalX) * eased;
+                        sprite.y = item.originalY + (toY - item.originalY) * eased;
+                        
+                        if (progress >= 0.99) {
+                            item.originalX = toX;
+                            item.originalY = toY;
+                        }
+                        
+                        const moveLabel = this.labels.get(anim.target);
+                        if (moveLabel) {
+                            const scale = Math.min(this.width / 800, this.height / 500);
+                            const offsetY = ((item.data.radius || item.data.radiusY || item.data.height/2 || 30) + 20) * scale;
+                            moveLabel.x = sprite.x;
+                            moveLabel.y = sprite.y + offsetY;
+                            moveLabel.alpha = 1;
+                        }
+                    }
+                    break;
+                    
+                case 'physics':
+                    // Physics-based motion (NEW)
+                    if (sprite.alpha < 1) sprite.alpha = 1;
+                    
+                    const motion = anim.motion;
+                    const params = anim.params || {};
+                    const physicsTime = (this.time - start);
+                    
+                    let newPos = { x: sprite.x, y: sprite.y };
+                    
+                    switch (motion) {
+                        case 'gravity':
+                            const g = params.gravity || 9.8;
+                            const vx = params.velocityX || 0;
+                            const vy = params.velocityY || 0;
+                            const sx = (params.startX || item.data.x || 400) * (this.width / 800);
+                            const sy = (params.startY || item.data.y || 250) * (this.height / 500);
+                            const scaleP = (params.scale || 10) * Math.min(this.width / 800, this.height / 500);
+                            
+                            newPos.x = sx + vx * physicsTime * scaleP;
+                            newPos.y = sy + vy * physicsTime * scaleP + 0.5 * g * physicsTime * physicsTime * scaleP;
+                            break;
+                            
+                        case 'orbit':
+                            const cx = (params.centerX || 400) * (this.width / 800);
+                            const cy = (params.centerY || 250) * (this.height / 500);
+                            const radius = (params.radius || 100) * Math.min(this.width / 800, this.height / 500);
+                            const speed = params.speed || 1;
+                            const startAngle = params.startAngle || 0;
+                            const angle = startAngle + speed * physicsTime;
+                            
+                            newPos.x = cx + radius * Math.cos(angle);
+                            newPos.y = cy + radius * Math.sin(angle);
+                            break;
+                            
+                        case 'pendulum':
+                            const px = (params.pivotX || 400) * (this.width / 800);
+                            const py = (params.pivotY || 100) * (this.height / 500);
+                            const length = (params.length || 100) * Math.min(this.width / 800, this.height / 500);
+                            const amplitude = params.amplitude || 0.5;
+                            const frequency = params.frequency || 1;
+                            const pAngle = amplitude * Math.sin(2 * Math.PI * frequency * physicsTime);
+                            
+                            newPos.x = px + length * Math.sin(pAngle);
+                            newPos.y = py + length * Math.cos(pAngle);
+                            break;
+                            
+                        case 'spring':
+                            const ex = (params.endX || 400) * (this.width / 800);
+                            const ey = (params.endY || 250) * (this.height / 500);
+                            const stiffness = params.stiffness || 2;
+                            const damping = params.damping || 0.3;
+                            const oscillation = Math.exp(-damping * physicsTime) * Math.cos(stiffness * physicsTime);
+                            
+                            newPos.x = ex + (item.originalX - ex) * oscillation;
+                            newPos.y = ey + (item.originalY - ey) * oscillation;
+                            break;
+                            
+                        case 'wave':
+                            const bx = (params.baseX || item.data.x || 400) * (this.width / 800);
+                            const by = (params.baseY || item.data.y || 250) * (this.height / 500);
+                            const waveAmp = (params.amplitude || 20) * Math.min(this.width / 800, this.height / 500);
+                            const waveFreq = params.frequency || 2;
+                            const phase = params.phase || 0;
+                            
+                            newPos.x = bx;
+                            newPos.y = by + waveAmp * Math.sin(2 * Math.PI * waveFreq * physicsTime + phase);
+                            break;
+                    }
+                    
+                    sprite.x = newPos.x;
+                    sprite.y = newPos.y;
+                    
+                    const physicsLabel = this.labels.get(anim.target);
+                    if (physicsLabel) {
+                        physicsLabel.x = newPos.x;
+                        physicsLabel.y = newPos.y + 50 * Math.min(this.width / 800, this.height / 500);
+                        physicsLabel.alpha = 1;
+                    }
+                    break;
+                    
+                case 'scale':
+                    if (sprite.alpha < 1) sprite.alpha = 1;
+                    const targetScale = anim.scale || 1.2;
+                    const s = 1 + (targetScale - 1) * eased;
+                    sprite.scale.set(s);
+                    break;
+                    
+                case 'pulse':
+                    if (sprite.alpha < 1) sprite.alpha = 1;
+                    const pulsePhase = (this.time - start) * 3;
+                    const pulseScale = 1 + 0.15 * Math.sin(pulsePhase * Math.PI);
+                    sprite.scale.set(pulseScale);
+                    break;
+                    
+                case 'rotate':
+                    if (sprite.alpha < 1) sprite.alpha = 1;
+                    const targetAngle = (anim.angle || 360) * (Math.PI / 180);
+                    sprite.rotation = targetAngle * eased;
+                    break;
+                    
+                case 'path':
+                    if (sprite.alpha < 1) sprite.alpha = 1;
+                    if (anim.path && anim.path.length >= 2) {
+                        const idx = Math.floor(eased * (anim.path.length - 1));
+                        const nextIdx = Math.min(idx + 1, anim.path.length - 1);
+                        const localProg = (eased * (anim.path.length - 1)) - idx;
+                        
+                        const p1 = anim.path[idx];
+                        const p2 = anim.path[nextIdx];
+                        
+                        sprite.x = (p1[0] + (p2[0] - p1[0]) * localProg) * (this.width / 800);
+                        sprite.y = (p1[1] + (p2[1] - p1[1]) * localProg) * (this.height / 500);
+                    }
+                    break;
+            }
+        }
+    }
+    
+    ease(t, type) {
+        switch (type) {
+            case 'linear': return t;
+            case 'easeIn': return t * t * t;
+            case 'easeOut': return 1 - Math.pow(1 - t, 3);
+            case 'easeInOut': return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+            default: return 1 - Math.pow(1 - t, 3); // Default smooth easeOut
+        }
+    }
+    
+    play() {
+        if (this.playing) return;
+        this.playing = true;
+        this.lastTime = performance.now();
+        document.getElementById('playBtn').textContent = '⏸ Pause';
+        this.animate();
+    }
+    
+    pause() {
+        this.playing = false;
+        document.getElementById('playBtn').textContent = '▶ Play';
+    }
+    
+    reset() {
+        this.pause();
+        this.time = 0;
+        
+        this.objects.forEach(item => {
+            item.sprite.alpha = 0;
+            item.sprite.x = item.originalX;
+            item.sprite.y = item.originalY;
+            item.sprite.scale.set(1);
+            item.sprite.rotation = 0;
+        });
+        this.labels.forEach(label => label.alpha = 0);
+        
+        updateUI();
+    }
+    
+    seek(t) {
+        this.time = Math.max(0, Math.min(this.duration, t));
+        
+        // Reset to initial positions
+        this.objects.forEach(item => {
+            item.sprite.alpha = 0;
+            item.sprite.x = (item.data.x || 400) * (this.width / 800);
+            item.sprite.y = (item.data.y || 250) * (this.height / 500);
+            item.originalX = item.sprite.x;
+            item.originalY = item.sprite.y;
+            item.sprite.scale.set(1);
+            item.sprite.rotation = 0;
+        });
+        this.labels.forEach(label => label.alpha = 0);
+        
+        this.update();
+        updateUI();
+    }
+    
+    frameStep(direction) {
+        const frameTime = 1/60; // 60 FPS
+        this.seek(this.time + (direction * frameTime));
+    }
+    
+    setSpeed(speed) {
+        this.speed = speed;
+    }
+    
+    toggleInteractive() {
+        this.interactive = !this.interactive;
+        this.objects.forEach(item => {
+            item.sprite.interactive = this.interactive;
+            item.sprite.buttonMode = this.interactive;
+            if (this.interactive && !item.sprite.listenerCount('pointerover')) {
+                this.makeInteractive(item.sprite, item.data);
+            }
+        });
+        return this.interactive;
+    }
+    
+    animate() {
+        if (!this.playing) return;
+        
+        const now = performance.now();
+        const dt = Math.min((now - this.lastTime) / 1000, 0.1) * this.speed;
+        this.lastTime = now;
+        
+        this.time += dt;
+        
+        if (this.time >= this.duration) {
+            this.time = this.duration;
+            this.update();
+            this.pause();
+            updateUI();
+            return;
+        }
+        
+        this.update();
+        updateUI();
+        
+        requestAnimationFrame(() => this.animate());
+    }
+    
+    getCurrentStage() {
+        if (!this.data?.stages) return '-';
+        
+        for (const stage of this.data.stages) {
+            if (this.time >= (stage.start || 0) && this.time < (stage.end || this.duration)) {
+                return stage.title;
+            }
+        }
+        
+        const lastStage = this.data.stages[this.data.stages.length - 1];
+        if (lastStage && this.time >= (lastStage.start || 0)) {
+            return lastStage.title;
+        }
+        
+        return '-';
+    }
+}
+
+// ==========================================
+// PREREQUISITE DETECTION
+// ==========================================
+const knownConcepts = {
+    // Advanced concepts and their prerequisites
+    'calculus': ['algebra', 'functions', 'limits'],
+    'differential equations': ['calculus', 'derivatives', 'integrals'],
+    'quantum mechanics': ['physics', 'waves', 'energy'],
+    'organic chemistry': ['chemistry', 'atomic structure', 'bonding'],
+    'machine learning': ['statistics', 'linear algebra', 'programming'],
+    'thermodynamics': ['physics', 'temperature', 'energy'],
+    'electromagnetism': ['electricity', 'magnetism', 'fields'],
+    'trigonometry': ['geometry', 'angles', 'triangles'],
+    'matrices': ['algebra', 'linear equations'],
+    'vectors': ['geometry', 'coordinates'],
+    'integration': ['calculus', 'derivatives', 'areas'],
+    'probability': ['statistics', 'fractions', 'percentages'],
+    'cell biology': ['biology', 'cells', 'molecules'],
+    'genetics': ['biology', 'DNA', 'cells'],
+    'relativity': ['physics', 'speed', 'light', 'space-time']
+};
+
+function detectPrerequisites(prompt) {
+    const lower = prompt.toLowerCase();
+    
+    for (const [concept, prereqs] of Object.entries(knownConcepts)) {
+        if (lower.includes(concept)) {
+            return prereqs;
+        }
+    }
+    
+    // Simple heuristics
+    if (lower.includes('derivative') || lower.includes('integral')) {
+        return ['algebra', 'functions'];
+    }
+    if (lower.includes('quantum')) {
+        return ['physics', 'waves'];
+    }
+    
+    return null;
+}
+
+function showPrerequisites(prereqs) {
+    const container = document.getElementById('prerequisites');
+    const list = document.getElementById('prerequisitesList');
+    
+    if (prereqs && prereqs.length > 0) {
+        list.textContent = 'You should understand: ' + prereqs.join(', ');
+        container.style.display = 'block';
+    } else {
+        container.style.display = 'none';
+    }
+}
+
+// ==========================================
+// UI FUNCTIONS
+// ==========================================
+let engine = null;
+let narrator = null;
+let debounceTimer = null;
+let currentStyle = 'smooth';
+
+function updateUI() {
+    if (!engine) return;
+    
+    const progress = (engine.time / engine.duration) * 100;
+    document.getElementById('timelineProgress').style.width = `${progress}%`;
+    document.getElementById('currentTime').textContent = formatTime(engine.time);
+    document.getElementById('totalTime').textContent = formatTime(engine.duration);
+    document.getElementById('currentStage').textContent = engine.getCurrentStage();
+    
+    const stageItems = document.querySelectorAll('.stage-item');
+    stageItems.forEach((item, i) => {
+        if (engine.data?.stages?.[i]) {
+            const stage = engine.data.stages[i];
+            const isActive = engine.time >= (stage.start || 0) && 
+                           engine.time < (stage.end || engine.duration);
+            item.classList.toggle('active', isActive);
+        }
+    });
+}
+
+function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function updateAnalysisPanel(data, prompt) {
+    const tags = document.getElementById('tags');
+    tags.innerHTML = `
+        <span class="tag">${data.category || 'general'}</span>
+        <span class="tag blue">${data.objects?.length || 0} objects</span>
+        <span class="tag purple">${data.animations?.length || 0} animations</span>
+        <span class="tag orange">${data.duration || 30}s</span>
+    `;
+    
+    document.getElementById('description').textContent = data.description || '';
+    
+    const formulaEl = document.getElementById('formula');
+    if (data.formula) {
+        formulaEl.textContent = data.formula;
+        formulaEl.style.display = 'block';
+    } else {
+        formulaEl.style.display = 'none';
+    }
+    
+    // Check prerequisites
+    const prereqs = detectPrerequisites(prompt);
+    showPrerequisites(prereqs);
+}
+
+function updateStageList(data) {
+    const container = document.getElementById('stageList');
+    
+    if (!data.stages || data.stages.length === 0) {
+        container.innerHTML = '<div class="stage-item"><h4>Continuous Animation</h4><p>No distinct stages</p></div>';
+        return;
+    }
+    
+    container.innerHTML = data.stages.map((stage, i) => `
+        <div class="stage-item" onclick="seekToStage(${i})">
+            <h4>${stage.title || 'Stage ' + (i+1)}</h4>
+            <p>${stage.description || ''}</p>
+        </div>
+    `).join('');
+}
+
+function seekToStage(index) {
+    if (!engine || !engine.data?.stages?.[index]) return;
+    engine.seek(engine.data.stages[index].start || 0);
+}
+
+async function generate() {
+    const prompt = document.getElementById('promptInput').value.trim();
+    if (!prompt) {
+        alert('Please enter a concept to visualize');
+        return;
+    }
+    
+    const btn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loading');
+    
+    btn.disabled = true;
+    loading.classList.add('active');
+    
+    const steps = [
+        'AI is analyzing the concept...',
+        'Determining key components...',
+        'Creating visual objects...',
+        'Designing animations...',
+        'Finalizing visualization...'
+    ];
+    let stepIndex = 0;
+    const stepInterval = setInterval(() => {
+        if (stepIndex < steps.length) {
+            document.getElementById('loadingStep').textContent = steps[stepIndex];
+            stepIndex++;
+        }
+    }, 1500);
+    
+    try {
+        const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+        });
+        
+        clearInterval(stepInterval);
+        
+        if (!response.ok) {
+            const err = await response.text();
+            throw new Error(err || `Server error: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('📥 Received:', data);
+        
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) emptyState.style.display = 'none';
+        
+        if (!engine) {
+            engine = new EnhancedEngine('canvas-container');
+            engine.init();
+            engine.setStyle(currentStyle);
+        }
+        // Initialize narrator
+        if (!narrator) {
+            narrator = new VoiceNarrator();
+        }
+        
+        engine.load(data);
+        
+        document.getElementById('animTitle').textContent = data.title || prompt;
+        updateAnalysisPanel(data, prompt);
+        updateStageList(data);
+        updateUI();
+        
+        // Narrate description
+        if (narrator && narrator.enabled) {
+            narrator.speak(data.title + ". " + data.description);
+        }
+        
+        setTimeout(() => engine.play(), 600);
+        
+        // Show keyboard hint
+        setTimeout(() => {
+            const hint = document.getElementById('keyboardHint');
+            if (hint) {
+                hint.classList.add('show');
+                setTimeout(() => {
+                    hint.classList.remove('show');
+                }, 5000);
+            }
+        }, 1000);
+        
+    } catch (err) {
+        clearInterval(stepInterval);
+        console.error('❌ Error:', err);
+        alert('Generation failed: ' + err.message);
+    } finally {
+        loading.classList.remove('active');
+        btn.disabled = false;
+    }
+}
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+
+// Generation
+document.getElementById('generateBtn').addEventListener('click', generate);
+document.getElementById('promptInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') generate();
+});
+
+// Input debouncing with typing indicator
+document.getElementById('promptInput').addEventListener('input', () => {
+    const indicator = document.getElementById('typingIndicator');
+    indicator.classList.add('active');
+    
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+        indicator.classList.remove('active');
+    }, 1000);
+});
+
+// Playback controls
+document.getElementById('playBtn').addEventListener('click', () => {
+    if (!engine) return;
+    engine.playing ? engine.pause() : engine.play();
+});
+
+document.getElementById('narrationBtn').addEventListener('click', function() {
+    if (!narrator) narrator = new VoiceNarrator();
+    const isEnabled = narrator.toggle();
+    this.classList.toggle('active', isEnabled);
+    console.log('Narration:', isEnabled ? 'ON' : 'OFF');
+    
+    if (isEnabled && engine && engine.data) {
+        // Speak current animation description
+        const text = engine.data.title + ". " + engine.data.description;
+        narrator.speak(text);
+    }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    if (engine) engine.reset();
+});
+
+document.getElementById('interactiveBtn').addEventListener('click', function() {
+    if (!engine) return;
+    const isInteractive = engine.toggleInteractive();
+    this.classList.toggle('active', isInteractive);
+    console.log('Interactive mode:', isInteractive ? 'ON' : 'OFF');
+});
+
+// Timeline seek
+document.getElementById('timelineBar').addEventListener('click', e => {
+    if (!engine) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const progress = (e.clientX - rect.left) / rect.width;
+    engine.seek(progress * engine.duration);
+});
+
+// Style selector
+document.querySelectorAll('.style-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentStyle = this.dataset.style;
+        if (engine) {
+            engine.setStyle(currentStyle);
+            console.log('Style changed to:', currentStyle);
+        }
+    });
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+    if (!engine) return;
+    
+    // Ignore if typing in input
+    if (e.target.tagName === 'INPUT') return;
+    
+    switch(e.key) {
+        case ' ': // Space - Play/Pause
+            e.preventDefault();
+            engine.playing ? engine.pause() : engine.play();
+            break;
+        case 'r':
+        case 'R': // R - Reset
+            e.preventDefault();
+            engine.reset();
+            break;
+        case 'ArrowLeft': // Left - Previous frame
+            e.preventDefault();
+            engine.pause();
+            engine.frameStep(-1);
+            break;
+        case 'ArrowRight': // Right - Next frame
+            e.preventDefault();
+            engine.pause();
+            engine.frameStep(1);
+            break;
+        case '1': engine.setSpeed(0.5); break;
+        case '2': engine.setSpeed(1); break;
+        case '3': engine.setSpeed(1.5); break;
+        case '4': engine.setSpeed(2); break;
+        case '5': engine.setSpeed(3); break;
+    }
+});
+
+// Window resize
+window.addEventListener('resize', () => {
+    if (engine && engine.data) {
+        engine.init();
+        engine.load(engine.data);
+        engine.setStyle(currentStyle);
+    }
+});
+
+console.log('🚀 Tesseract V6 Enhanced - PixiJS Engine Ready');
+console.log('⌨️ Shortcuts: Space=Play/Pause, R=Reset, ←/→=Frame, 1-5=Speed');
+</script>
+</body>
+</html>

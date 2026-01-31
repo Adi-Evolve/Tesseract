@@ -1,0 +1,797 @@
+{
+  "gold_standard_examples": [
+    {
+      "id": "gold_1",
+      "analysis": {
+        "title": "Simple Harmonic Motion - Spring Oscillation",
+        "category": "physics (mechanics)",
+        "description": "Demonstrates how a mass on a spring oscillates with constant period, showing energy conversion between kinetic and potential.",
+        "formula": "F = -kx (Hooke's Law)",
+        "duration": 20,
+        "elements": ["spring", "mass", "equilibrium_line", "force_arrow", "energy_bar"]
+      },
+      "objects": [
+        {
+          "id": "ceiling",
+          "type": "rect",
+          "x": 400,
+          "y": 50,
+          "width": 600,
+          "height": 10,
+          "fill": "#6b7280",
+          "stroke": "#374151",
+          "strokeWidth": 2
+        },
+        {
+          "id": "spring",
+          "type": "spring",
+          "x": 400,
+          "y": 55,
+          "coils": 10,
+          "length": 100,
+          "amplitude": 12,
+          "stroke": "#3b82f6",
+          "strokeWidth": 3,
+          "rotation": 90
+        },
+        {
+          "id": "mass",
+          "type": "rect",
+          "x": 400,
+          "y": 165,
+          "width": 60,
+          "height": 60,
+          "fill": "#ef4444",
+          "stroke": "#991b1b",
+          "strokeWidth": 3,
+          "label": "m"
+        },
+        {
+          "id": "equilibrium",
+          "type": "line",
+          "x": 0,
+          "y": 165,
+          "points": [300, 0, 500, 0],
+          "stroke": "#10b981",
+          "strokeWidth": 2,
+          "opacity": 0.5
+        },
+        {
+          "id": "force_arrow",
+          "type": "arrow",
+          "x": 400,
+          "y": 195,
+          "points": [0, 0, 0, 60],
+          "stroke": "#f59e0b",
+          "strokeWidth": 4,
+          "opacity": 0,
+          "label": "F"
+        },
+        {
+          "id": "ke_label",
+          "type": "text",
+          "x": 650,
+          "y": 150,
+          "text": "Kinetic Energy",
+          "fontSize": 14,
+          "fill": "#3b82f6",
+          "opacity": 0
+        },
+        {
+          "id": "pe_label",
+          "type": "text",
+          "x": 650,
+          "y": 200,
+          "text": "Potential Energy",
+          "fontSize": 14,
+          "fill": "#ef4444",
+          "opacity": 0
+        }
+      ],
+      "animations": [
+        {
+          "target": "ceiling",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "spring",
+          "type": "fade_in",
+          "start": 0.5,
+          "duration": 1
+        },
+        {
+          "target": "mass",
+          "type": "fade_in",
+          "start": 1,
+          "duration": 1
+        },
+        {
+          "target": "equilibrium",
+          "type": "fade_in",
+          "start": 1.5,
+          "duration": 1
+        },
+        {
+          "target": "mass",
+          "type": "move",
+          "start": 3,
+          "duration": 2,
+          "toX": 400,
+          "toY": 265,
+          "description": "Pull mass down"
+        },
+        {
+          "target": "spring",
+          "type": "scale",
+          "start": 3,
+          "duration": 2,
+          "toScale": 1.5,
+          "description": "Spring stretches"
+        },
+        {
+          "target": "force_arrow",
+          "type": "fade_in",
+          "start": 4,
+          "duration": 0.5
+        },
+        {
+          "target": "mass",
+          "type": "oscillate_y",
+          "start": 5,
+          "duration": 10,
+          "centerY": 165,
+          "amplitude": 80,
+          "frequency": 0.5,
+          "description": "Mass oscillates up and down"
+        },
+        {
+          "target": "spring",
+          "type": "oscillate_scale",
+          "start": 5,
+          "duration": 10,
+          "baseScale": 1,
+          "amplitude": 0.4,
+          "frequency": 0.5
+        },
+        {
+          "target": "force_arrow",
+          "type": "oscillate_length",
+          "start": 5,
+          "duration": 10,
+          "baseLength": 60,
+          "amplitude": 40,
+          "frequency": 0.5,
+          "phase": 3.14
+        },
+        {
+          "target": "ke_label",
+          "type": "fade_in",
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "target": "pe_label",
+          "type": "fade_in",
+          "start": 6,
+          "duration": 1
+        },
+        {
+          "target": "mass",
+          "type": "damped_oscillate",
+          "start": 15,
+          "duration": 5,
+          "centerY": 165,
+          "dampingFactor": 0.3,
+          "description": "Oscillation gradually decreases"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Setup",
+          "start": 0,
+          "end": 3,
+          "description": "Spring and mass system at equilibrium"
+        },
+        {
+          "title": "Displacement",
+          "start": 3,
+          "end": 5,
+          "description": "Mass pulled down, spring stores potential energy"
+        },
+        {
+          "title": "Oscillation",
+          "start": 5,
+          "end": 15,
+          "description": "Periodic motion with energy conversion"
+        },
+        {
+          "title": "Damping",
+          "start": 15,
+          "end": 20,
+          "description": "Amplitude decreases due to friction"
+        }
+      ],
+      "narration": "This is Simple Harmonic Motion. We have a mass attached to a spring hanging from the ceiling. When we pull the mass down, the spring stretches and stores potential energy. Upon release, the restoring force pulls it back up, converting potential energy to kinetic energy. The mass oscillates up and down with a constant period, repeatedly exchanging kinetic and potential energy. Over time, friction causes the oscillation to gradually decrease in amplitude until it comes to rest at equilibrium."
+    },
+    {
+      "id": "gold_2",
+      "analysis": {
+        "title": "Doppler Effect - Sound Wave Frequency Shift",
+        "category": "physics (waves)",
+        "description": "Visualizes how wave frequency appears to change when the source moves relative to an observer.",
+        "formula": "f' = f(v + v₀)/(v - vₛ)",
+        "duration": 25,
+        "elements": ["ambulance", "sound_waves", "stationary_observer", "compressed_waves", "stretched_waves"]
+      },
+      "objects": [
+        {
+          "id": "ambulance",
+          "type": "rect",
+          "x": 100,
+          "y": 200,
+          "width": 80,
+          "height": 50,
+          "fill": "#ef4444",
+          "stroke": "#991b1b",
+          "strokeWidth": 3,
+          "label": "🚑"
+        },
+        {
+          "id": "observer_left",
+          "type": "circle",
+          "x": 650,
+          "y": 200,
+          "radius": 25,
+          "fill": "#3b82f6",
+          "stroke": "#1e40af",
+          "strokeWidth": 2,
+          "opacity": 0,
+          "label": "👤"
+        },
+        {
+          "id": "wave1",
+          "type": "circle",
+          "x": 100,
+          "y": 200,
+          "radius": 20,
+          "fill": "transparent",
+          "stroke": "#06b6d4",
+          "strokeWidth": 2,
+          "opacity": 0
+        },
+        {
+          "id": "wave2",
+          "type": "circle",
+          "x": 100,
+          "y": 200,
+          "radius": 20,
+          "fill": "transparent",
+          "stroke": "#06b6d4",
+          "strokeWidth": 2,
+          "opacity": 0
+        },
+        {
+          "id": "wave3",
+          "type": "circle",
+          "x": 100,
+          "y": 200,
+          "radius": 20,
+          "fill": "transparent",
+          "stroke": "#06b6d4",
+          "strokeWidth": 2,
+          "opacity": 0
+        },
+        {
+          "id": "freq_label_high",
+          "type": "text",
+          "x": 650,
+          "y": 120,
+          "text": "Higher Frequency →",
+          "fontSize": 16,
+          "fill": "#ef4444",
+          "opacity": 0
+        },
+        {
+          "id": "freq_label_low",
+          "type": "text",
+          "x": 150,
+          "y": 120,
+          "text": "← Lower Frequency",
+          "fontSize": 16,
+          "fill": "#3b82f6",
+          "opacity": 0
+        }
+      ],
+      "animations": [
+        {
+          "target": "ambulance",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "observer_left",
+          "type": "fade_in",
+          "start": 1,
+          "duration": 1
+        },
+        {
+          "target": "wave1",
+          "type": "expand_and_fade",
+          "start": 3,
+          "duration": 3,
+          "startRadius": 20,
+          "endRadius": 150,
+          "repeat": 5
+        },
+        {
+          "target": "wave2",
+          "type": "expand_and_fade",
+          "start": 3.6,
+          "duration": 3,
+          "startRadius": 20,
+          "endRadius": 150,
+          "repeat": 5
+        },
+        {
+          "target": "wave3",
+          "type": "expand_and_fade",
+          "start": 4.2,
+          "duration": 3,
+          "startRadius": 20,
+          "endRadius": 150,
+          "repeat": 5
+        },
+        {
+          "target": "ambulance",
+          "type": "move",
+          "start": 10,
+          "duration": 8,
+          "toX": 650,
+          "toY": 200,
+          "description": "Ambulance drives toward observer"
+        },
+        {
+          "target": "wave1",
+          "type": "follow_and_expand_compressed",
+          "start": 10,
+          "duration": 8,
+          "followTarget": "ambulance",
+          "compressionFactor": 0.6
+        },
+        {
+          "target": "wave2",
+          "type": "follow_and_expand_compressed",
+          "start": 10.6,
+          "duration": 8,
+          "followTarget": "ambulance",
+          "compressionFactor": 0.6
+        },
+        {
+          "target": "wave3",
+          "type": "follow_and_expand_compressed",
+          "start": 11.2,
+          "duration": 8,
+          "followTarget": "ambulance",
+          "compressionFactor": 0.6
+        },
+        {
+          "target": "freq_label_high",
+          "type": "fade_in",
+          "start": 12,
+          "duration": 1
+        },
+        {
+          "target": "ambulance",
+          "type": "move",
+          "start": 18,
+          "duration": 6,
+          "toX": 100,
+          "toY": 200,
+          "description": "Ambulance drives away"
+        },
+        {
+          "target": "freq_label_high",
+          "type": "fade_out",
+          "start": 18,
+          "duration": 1
+        },
+        {
+          "target": "freq_label_low",
+          "type": "fade_in",
+          "start": 19,
+          "duration": 1
+        }
+      ],
+      "stages": [
+        {
+          "title": "Stationary Source",
+          "start": 0,
+          "end": 10,
+          "description": "Sound waves spread evenly in all directions"
+        },
+        {
+          "title": "Approaching Source",
+          "start": 10,
+          "end": 18,
+          "description": "Waves compressed in front, frequency increases"
+        },
+        {
+          "title": "Receding Source",
+          "start": 18,
+          "end": 25,
+          "description": "Waves stretched behind, frequency decreases"
+        }
+      ],
+      "narration": "This demonstrates the Doppler Effect. Initially, the ambulance is stationary, and sound waves spread evenly in all directions. The observer hears the siren at its actual frequency. Now watch as the ambulance moves toward the observer. The waves bunch up in front, becoming compressed. This means more wave crests pass the observer per second, so they hear a higher pitch. As the ambulance passes and moves away, the waves stretch out. Fewer crests pass per second, resulting in a lower pitch. This is why you hear a siren change from high to low as an ambulance drives past you."
+    },
+    {
+      "id": "gold_3",
+      "analysis": {
+        "title": "Photosynthesis - Light Energy to Chemical Energy",
+        "category": "biology (cellular processes)",
+        "description": "Shows how plants convert light energy, water, and CO₂ into glucose and oxygen through photosynthesis.",
+        "formula": "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂",
+        "duration": 30,
+        "elements": ["chloroplast", "light_photons", "water_molecules", "co2_molecules", "glucose", "oxygen"]
+      },
+      "objects": [
+        {
+          "id": "chloroplast",
+          "type": "complex_shape",
+          "shape": "cell",
+          "x": 400,
+          "y": 250,
+          "width": 200,
+          "height": 140,
+          "fill": "#22c55e",
+          "stroke": "#15803d",
+          "strokeWidth": 3,
+          "opacity": 0,
+          "label": "Chloroplast"
+        },
+        {
+          "id": "sun",
+          "type": "circle",
+          "x": 400,
+          "y": 50,
+          "radius": 30,
+          "fill": "#fbbf24",
+          "stroke": "#f59e0b",
+          "strokeWidth": 2,
+          "opacity": 0
+        },
+        {
+          "id": "photon1",
+          "type": "particle",
+          "x": 400,
+          "y": 80,
+          "radius": 4,
+          "fill": "#fbbf24",
+          "glow": 10,
+          "opacity": 0
+        },
+        {
+          "id": "photon2",
+          "type": "particle",
+          "x": 390,
+          "y": 80,
+          "radius": 4,
+          "fill": "#fbbf24",
+          "glow": 10,
+          "opacity": 0
+        },
+        {
+          "id": "photon3",
+          "type": "particle",
+          "x": 410,
+          "y": 80,
+          "radius": 4,
+          "fill": "#fbbf24",
+          "glow": 10,
+          "opacity": 0
+        },
+        {
+          "id": "water1",
+          "type": "text",
+          "x": 150,
+          "y": 250,
+          "text": "H₂O",
+          "fontSize": 18,
+          "fill": "#3b82f6",
+          "opacity": 0
+        },
+        {
+          "id": "water2",
+          "type": "text",
+          "x": 150,
+          "y": 280,
+          "text": "H₂O",
+          "fontSize": 18,
+          "fill": "#3b82f6",
+          "opacity": 0
+        },
+        {
+          "id": "co2_1",
+          "type": "text",
+          "x": 150,
+          "y": 200,
+          "text": "CO₂",
+          "fontSize": 18,
+          "fill": "#6b7280",
+          "opacity": 0
+        },
+        {
+          "id": "co2_2",
+          "type": "text",
+          "x": 150,
+          "y": 230,
+          "text": "CO₂",
+          "fontSize": 18,
+          "fill": "#6b7280",
+          "opacity": 0
+        },
+        {
+          "id": "glucose",
+          "type": "text",
+          "x": 650,
+          "y": 250,
+          "text": "C₆H₁₂O₆",
+          "fontSize": 20,
+          "fill": "#8b5cf6",
+          "opacity": 0
+        },
+        {
+          "id": "oxygen1",
+          "type": "text",
+          "x": 650,
+          "y": 180,
+          "text": "O₂",
+          "fontSize": 18,
+          "fill": "#ef4444",
+          "opacity": 0
+        },
+        {
+          "id": "oxygen2",
+          "type": "text",
+          "x": 650,
+          "y": 210,
+          "text": "O₂",
+          "fontSize": 18,
+          "fill": "#ef4444",
+          "opacity": 0
+        },
+        {
+          "id": "energy_label",
+          "type": "text",
+          "x": 400,
+          "y": 150,
+          "text": "Light Energy",
+          "fontSize": 16,
+          "fill": "#f59e0b",
+          "opacity": 0
+        }
+      ],
+      "animations": [
+        {
+          "target": "chloroplast",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "target": "sun",
+          "type": "fade_in",
+          "start": 1,
+          "duration": 1
+        },
+        {
+          "target": "energy_label",
+          "type": "fade_in",
+          "start": 2,
+          "duration": 1
+        },
+        {
+          "target": "photon1",
+          "type": "fade_in",
+          "start": 3,
+          "duration": 0.3
+        },
+        {
+          "target": "photon1",
+          "type": "move",
+          "start": 3,
+          "duration": 2,
+          "toX": 400,
+          "toY": 200
+        },
+        {
+          "target": "photon2",
+          "type": "fade_in",
+          "start": 3.3,
+          "duration": 0.3
+        },
+        {
+          "target": "photon2",
+          "type": "move",
+          "start": 3.3,
+          "duration": 2,
+          "toX": 390,
+          "toY": 200
+        },
+        {
+          "target": "photon3",
+          "type": "fade_in",
+          "start": 3.6,
+          "duration": 0.3
+        },
+        {
+          "target": "photon3",
+          "type": "move",
+          "start": 3.6,
+          "duration": 2,
+          "toX": 410,
+          "toY": 200
+        },
+        {
+          "target": "chloroplast",
+          "type": "glow",
+          "start": 5,
+          "duration": 3,
+          "intensity": 0.4
+        },
+        {
+          "target": "water1",
+          "type": "fade_in",
+          "start": 6,
+          "duration": 0.5
+        },
+        {
+          "target": "water2",
+          "type": "fade_in",
+          "start": 6.5,
+          "duration": 0.5
+        },
+        {
+          "target": "water1",
+          "type": "move",
+          "start": 7,
+          "duration": 3,
+          "toX": 350,
+          "toY": 250
+        },
+        {
+          "target": "water2",
+          "type": "move",
+          "start": 7.5,
+          "duration": 3,
+          "toX": 350,
+          "toY": 250
+        },
+        {
+          "target": "co2_1",
+          "type": "fade_in",
+          "start": 8,
+          "duration": 0.5
+        },
+        {
+          "target": "co2_2",
+          "type": "fade_in",
+          "start": 8.5,
+          "duration": 0.5
+        },
+        {
+          "target": "co2_1",
+          "type": "move",
+          "start": 9,
+          "duration": 3,
+          "toX": 350,
+          "toY": 230
+        },
+        {
+          "target": "co2_2",
+          "type": "move",
+          "start": 9.5,
+          "duration": 3,
+          "toX": 350,
+          "toY": 230
+        },
+        {
+          "target": "water1",
+          "type": "fade_out",
+          "start": 10,
+          "duration": 1
+        },
+        {
+          "target": "water2",
+          "type": "fade_out",
+          "start": 10.5,
+          "duration": 1
+        },
+        {
+          "target": "co2_1",
+          "type": "fade_out",
+          "start": 12,
+          "duration": 1
+        },
+        {
+          "target": "co2_2",
+          "type": "fade_out",
+          "start": 12.5,
+          "duration": 1
+        },
+        {
+          "target": "glucose",
+          "type": "fade_in",
+          "start": 15,
+          "duration": 2
+        },
+        {
+          "target": "glucose",
+          "type": "scale",
+          "start": 15,
+          "duration": 2,
+          "fromScale": 0.5,
+          "toScale": 1
+        },
+        {
+          "target": "oxygen1",
+          "type": "fade_in",
+          "start": 16,
+          "duration": 1
+        },
+        {
+          "target": "oxygen1",
+          "type": "move",
+          "start": 17,
+          "duration": 3,
+          "toX": 700,
+          "toY": 150
+        },
+        {
+          "target": "oxygen2",
+          "type": "fade_in",
+          "start": 16.5,
+          "duration": 1
+        },
+        {
+          "target": "oxygen2",
+          "type": "move",
+          "start": 17.5,
+          "duration": 3,
+          "toX": 700,
+          "toY": 180
+        }
+      ],
+      "stages": [
+        {
+          "title": "Light Absorption",
+          "start": 0,
+          "end": 8,
+          "description": "Chloroplast absorbs light photons from the sun"
+        },
+        {
+          "title": "Reactant Entry",
+          "start": 8,
+          "end": 12,
+          "description": "Water and CO₂ enter the chloroplast"
+        },
+        {
+          "title": "Chemical Reaction",
+          "start": 12,
+          "end": 15,
+          "description": "Light energy drives the synthesis reaction"
+        },
+        {
+          "title": "Product Release",
+          "start": 15,
+          "end": 30,
+          "description": "Glucose is produced and oxygen is released"
+        }
+      ],
+      "narration": "This is photosynthesis, the process that powers life on Earth. Inside the chloroplast, a specialized organelle in plant cells, light energy from the sun is captured. These photons energize the chloroplast, beginning the process. Next, water molecules and carbon dioxide enter the chloroplast from the environment. Using the absorbed light energy, the chloroplast breaks down the water and rearranges atoms from CO₂ to build glucose, a sugar molecule that stores energy. As a byproduct, oxygen molecules are released into the atmosphere. This is how plants convert sunlight into chemical energy that all living things depend on."
+    }
+  ]
+}

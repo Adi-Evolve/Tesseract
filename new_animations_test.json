@@ -1,0 +1,259 @@
+[
+  {
+    "analysis": {
+      "title": "Newton's Second Law",
+      "category": "physics",
+      "description": "Acceleration of an object depends on net force and mass.",
+      "formula": "F = m a",
+      "duration": 20
+    },
+    "objects": [
+      {"id":"block","type":"rect","x":400,"y":220,"width":80,"height":40,"fill":"#3b82f6","stroke":"#1e40af","strokeWidth":2,"label":"Mass"},
+      {"id":"force","type":"arrow","x":400,"y":150,"width":0,"height":0,"fill":"#f97316","stroke":"#c2410c","strokeWidth":3,"label":"Force"}
+    ],
+    "animations": [
+      {"target":"block","type":"fade_in","start":0,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"force","type":"fade_in","start":0.5,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"force","type":"move","start":2,"duration":3,"toX":500,"toY":150,"easing":"ease_in_out"},
+      {"target":"block","type":"move","start":3,"duration":4,"toX":520,"toY":220,"easing":"ease_in_out"},
+      {"target":"block","type":"glow","start":8,"duration":2,"intensity":0.4}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Force and mass appear"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Force causes acceleration"},
+      {"title":"Conclusion","start":12,"end":20,"description":"Relation F=ma emphasized"}
+    ],
+    "narration":"Applying a force on a mass causes it to accelerate; more force means more acceleration."
+  },
+  {
+    "analysis": {
+      "title": "Law of Reflection",
+      "category": "physics",
+      "description": "Angle of incidence equals angle of reflection.",
+      "formula": "θi = θr",
+      "duration": 18
+    },
+    "objects": [
+      {"id":"mirror","type":"rect","x":400,"y":260,"width":300,"height":10,"fill":"#9ca3af","stroke":"#374151","strokeWidth":2,"label":"Mirror"},
+      {"id":"ray","type":"arrow","x":250,"y":120,"fill":"#22c55e","stroke":"#166534","strokeWidth":2,"label":"Incident Ray"},
+      {"id":"reflected","type":"arrow","x":400,"y":260,"fill":"#ef4444","stroke":"#7f1d1d","strokeWidth":2,"label":"Reflected Ray"}
+    ],
+    "animations": [
+      {"target":"mirror","type":"fade_in","start":0,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"ray","type":"fade_in","start":0.5,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"ray","type":"move","start":2,"duration":3,"toX":400,"toY":260,"easing":"ease_in_out"},
+      {"target":"reflected","type":"fade_in","start":4,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"reflected","type":"move","start":5,"duration":4,"toX":550,"toY":120,"easing":"ease_in_out"}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Mirror and ray"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Reflection shown"},
+      {"title":"Conclusion","start":12,"end":18,"description":"Angles equal"}
+    ],
+    "narration":"Light reflects such that the incident and reflected angles are equal."
+  },
+  {
+    "analysis": {
+      "title": "Projectile Motion",
+      "category": "physics",
+      "description": "An object moves under gravity along a curved path.",
+      "formula": "y = x tanθ − gx² / 2u²cos²θ",
+      "duration": 22
+    },
+    "objects": [
+      {"id":"ball","type":"circle","x":200,"y":260,"radius":20,"fill":"#facc15","stroke":"#854d0e","strokeWidth":2,"label":"Projectile"},
+      {"id":"ground","type":"rect","x":400,"y":320,"width":700,"height":10,"fill":"#16a34a","stroke":"#14532d","strokeWidth":2,"label":"Ground"}
+    ],
+    "animations": [
+      {"target":"ground","type":"fade_in","start":0,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"ball","type":"fade_in","start":0.5,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"ball","type":"physics","start":2,"duration":8,"velocityX":120,"velocityY":-160,"gravity":30},
+      {"target":"ball","type":"glow","start":6,"duration":2,"intensity":0.3}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Projectile ready"},
+      {"title":"Demonstration","start":3,"end":15,"description":"Curved motion"},
+      {"title":"Conclusion","start":15,"end":22,"description":"Gravity effect"}
+    ],
+    "narration":"Horizontal motion stays uniform while gravity pulls the projectile downward."
+  },
+  {
+    "analysis": {
+      "title": "Ohm's Law",
+      "category": "physics",
+      "description": "Current through a conductor depends on voltage and resistance.",
+      "formula": "V = I R",
+      "duration": 18
+    },
+    "objects": [
+      {"id":"battery","type":"rect","x":250,"y":200,"width":60,"height":100,"fill":"#dc2626","stroke":"#7f1d1d","strokeWidth":2,"label":"Battery"},
+      {"id":"resistor","type":"rect","x":550,"y":200,"width":80,"height":30,"fill":"#f59e0b","stroke":"#78350f","strokeWidth":2,"label":"Resistor"},
+      {"id":"electron","type":"particle","x":300,"y":200,"fill":"#60a5fa","label":"Electron"}
+    ],
+    "animations": [
+      {"target":"battery","type":"fade_in","start":0,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"resistor","type":"fade_in","start":0.5,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"electron","type":"fade_in","start":1,"duration":1,"easing":"ease_in_out"},
+      {"target":"electron","type":"move","start":3,"duration":6,"toX":550,"toY":200,"easing":"ease_in_out"},
+      {"target":"resistor","type":"glow","start":6,"duration":2,"intensity":0.4}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Circuit parts"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Current flow"},
+      {"title":"Conclusion","start":12,"end":18,"description":"V=IR"}
+    ],
+    "narration":"Higher voltage increases current, while resistance opposes it."
+  },
+  {
+    "analysis": {
+      "title": "Work Done",
+      "category": "physics",
+      "description": "Work is done when force causes displacement.",
+      "formula": "W = F s",
+      "duration": 16
+    },
+    "objects": [
+      {"id":"box","type":"rect","x":300,"y":250,"width":60,"height":40,"fill":"#0ea5e9","stroke":"#075985","strokeWidth":2,"label":"Box"},
+      {"id":"push","type":"arrow","x":300,"y":200,"fill":"#22c55e","stroke":"#166534","strokeWidth":2,"label":"Force"}
+    ],
+    "animations": [
+      {"target":"box","type":"fade_in","start":0,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"push","type":"fade_in","start":0.5,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"push","type":"move","start":2,"duration":3,"toX":380,"toY":200,"easing":"ease_in_out"},
+      {"target":"box","type":"move","start":3,"duration":4,"toX":450,"toY":250,"easing":"ease_in_out"},
+      {"target":"box","type":"glow","start":8,"duration":2,"intensity":0.3}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Force applied"},
+      {"title":"Demonstration","start":3,"end":10,"description":"Displacement"},
+      {"title":"Conclusion","start":10,"end":16,"description":"Work done"}
+    ],
+    "narration":"Work occurs only when force produces displacement."
+  },
+  {
+    "analysis": {
+      "title": "Pythagorean Theorem",
+      "category": "mathematics",
+      "description": "Relation between sides of a right triangle.",
+      "formula": "a² + b² = c²",
+      "duration": 18
+    },
+    "objects": [
+      {"id":"tri","type":"complex_shape","x":400,"y":220,"fill":"#93c5fd","stroke":"#1e3a8a","strokeWidth":2,"label":"Right Triangle"},
+      {"id":"squareA","type":"rect","x":300,"y":260,"width":80,"height":80,"fill":"#60a5fa","stroke":"#1e40af","strokeWidth":2,"label":"a²"},
+      {"id":"squareB","type":"rect","x":480,"y":260,"width":80,"height":80,"fill":"#34d399","stroke":"#065f46","strokeWidth":2,"label":"b²"}
+    ],
+    "animations": [
+      {"target":"tri","type":"fade_in","start":0,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"squareA","type":"fade_in","start":0.5,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"squareB","type":"fade_in","start":1,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"squareA","type":"scale","start":3,"duration":3,"toScale":1.2,"easing":"ease_in_out"},
+      {"target":"squareB","type":"scale","start":4,"duration":3,"toScale":1.2,"easing":"ease_in_out"}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Triangle shown"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Squares on sides"},
+      {"title":"Conclusion","start":12,"end":18,"description":"a²+b²=c²"}
+    ],
+    "narration":"The sum of squares on the legs equals the square on the hypotenuse."
+  },
+  {
+    "analysis": {
+      "title": "Linear Function Graph",
+      "category": "mathematics",
+      "description": "Straight line representing y = mx + c.",
+      "formula": "y = m x + c",
+      "duration": 16
+    },
+    "objects": [
+      {"id":"axis","type":"line","x":400,"y":200,"fill":"#9ca3af","stroke":"#374151","strokeWidth":2,"label":"Axes"},
+      {"id":"line","type":"line","x":250,"y":260,"fill":"#ef4444","stroke":"#7f1d1d","strokeWidth":3,"label":"y=mx+c"}
+    ],
+    "animations": [
+      {"target":"axis","type":"fade_in","start":0,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"line","type":"fade_in","start":0.8,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"line","type":"move","start":3,"duration":4,"toX":550,"toY":140,"easing":"ease_in_out"},
+      {"target":"line","type":"glow","start":8,"duration":2,"intensity":0.3}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Axes"},
+      {"title":"Demonstration","start":3,"end":10,"description":"Straight line"},
+      {"title":"Conclusion","start":10,"end":16,"description":"Slope meaning"}
+    ],
+    "narration":"A linear equation forms a straight line with slope m."
+  },
+  {
+    "analysis": {
+      "title": "Area of Circle",
+      "category": "mathematics",
+      "description": "Area depends on square of radius.",
+      "formula": "A = π r²",
+      "duration": 15
+    },
+    "objects": [
+      {"id":"circle","type":"circle","x":400,"y":200,"radius":60,"fill":"#a78bfa","stroke":"#4c1d95","strokeWidth":2,"label":"Circle"}
+    ],
+    "animations": [
+      {"target":"circle","type":"fade_in","start":0,"duration":1.5,"easing":"ease_in_out"},
+      {"target":"circle","type":"scale","start":2,"duration":4,"toScale":1.4,"easing":"ease_in_out"},
+      {"target":"circle","type":"glow","start":7,"duration":2,"intensity":0.4}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Circle"},
+      {"title":"Demonstration","start":3,"end":10,"description":"Radius growth"},
+      {"title":"Conclusion","start":10,"end":15,"description":"Area relation"}
+    ],
+    "narration":"Area increases with the square of the radius."
+  },
+  {
+    "analysis": {
+      "title": "Arithmetic Progression",
+      "category": "mathematics",
+      "description": "Sequence with constant difference.",
+      "formula": "aₙ = a + (n−1)d",
+      "duration": 18
+    },
+    "objects": [
+      {"id":"term1","type":"rect","x":200,"y":220,"width":40,"height":40,"fill":"#22c55e","stroke":"#166534","strokeWidth":2,"label":"a"},
+      {"id":"term2","type":"rect","x":300,"y":220,"width":40,"height":40,"fill":"#22c55e","stroke":"#166534","strokeWidth":2,"label":"a+d"},
+      {"id":"term3","type":"rect","x":400,"y":220,"width":40,"height":40,"fill":"#22c55e","stroke":"#166534","strokeWidth":2,"label":"a+2d"}
+    ],
+    "animations": [
+      {"target":"term1","type":"fade_in","start":0,"duration":1,"easing":"ease_in_out"},
+      {"target":"term2","type":"fade_in","start":0.5,"duration":1,"easing":"ease_in_out"},
+      {"target":"term3","type":"fade_in","start":1,"duration":1,"easing":"ease_in_out"},
+      {"target":"term3","type":"move","start":3,"duration":4,"toX":520,"toY":220,"easing":"ease_in_out"}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Terms"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Equal difference"},
+      {"title":"Conclusion","start":12,"end":18,"description":"General term"}
+    ],
+    "narration":"Each term increases by a constant difference."
+  },
+  {
+    "analysis": {
+      "title": "Probability Basics",
+      "category": "mathematics",
+      "description": "Chance of an event occurring.",
+      "formula": "P(E) = favourable / total",
+      "duration": 17
+    },
+    "objects": [
+      {"id":"box","type":"rect","x":400,"y":200,"width":200,"height":120,"fill":"#fde68a","stroke":"#92400e","strokeWidth":2,"label":"Sample Space"},
+      {"id":"ball","type":"circle","x":350,"y":200,"radius":20,"fill":"#ef4444","stroke":"#7f1d1d","strokeWidth":2,"label":"Event"}
+    ],
+    "animations": [
+      {"target":"box","type":"fade_in","start":0,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"ball","type":"fade_in","start":0.5,"duration":1.2,"easing":"ease_in_out"},
+      {"target":"ball","type":"move","start":3,"duration":4,"toX":450,"toY":200,"easing":"ease_in_out"},
+      {"target":"ball","type":"glow","start":8,"duration":2,"intensity":0.3}
+    ],
+    "stages":[
+      {"title":"Introduction","start":0,"end":3,"description":"Sample space"},
+      {"title":"Demonstration","start":3,"end":12,"description":"Event selection"},
+      {"title":"Conclusion","start":12,"end":17,"description":"Probability ratio"}
+    ],
+    "narration":"Probability measures how likely an event is within all outcomes."
+  }
+]

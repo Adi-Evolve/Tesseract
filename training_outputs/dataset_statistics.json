@@ -1,0 +1,35 @@
+{
+  "total_examples": 46,
+  "categories": {
+    "physics (electromagnetism)": 1,
+    "physics (kinematics)": 1,
+    "mathematics": 8,
+    "biology": 10,
+    "physics": 7,
+    "physics (optics)": 1,
+    "mechanics (rotational)": 1,
+    "physics (quantum)": 1,
+    "thermodynamics": 1,
+    "physics (electrostatics)": 1,
+    "physics (magnetism)": 1,
+    "chemistry (bonding)": 2,
+    "chemistry (redox)": 1,
+    "mathematics (calculus)": 5,
+    "mathematics (algebra)": 2,
+    "mathematics (vectors)": 1,
+    "mathematics (geometry)": 1,
+    "mathematics (probability)": 1
+  },
+  "duration_stats": {
+    "average": 99.24,
+    "min": 75,
+    "max": 130
+  },
+  "content_stats": {
+    "total_objects": 94,
+    "total_animations": 84,
+    "avg_objects_per_example": 2.04,
+    "avg_animations_per_example": 1.83
+  },
+  "generated_at": "2026-01-08T11:25:14.163044"
+}

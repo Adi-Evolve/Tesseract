@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesseract - Real-Time Shape Renderer Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .canvas-wrapper {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.active {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: white;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-item h3 {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .feature-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 15px;
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Real-Time Shape Renderer</h1>
+            <p class="subtitle">Zero Assets • Pure Canvas • Dynamic Generation</p>
+        </header>
+
+        <div class="controls">
+            <button class="control-btn active" onclick="showDemo('basic')">Basic Shapes</button>
+            <button class="control-btn" onclick="showDemo('physics')">Physics Objects</button>
+            <button class="control-btn" onclick="showDemo('biology')">Biology Structures</button>
+            <button class="control-btn" onclick="showDemo('chemistry')">Chemistry Models</button>
+            <button class="control-btn" onclick="showDemo('math')">Math Visualizations</button>
+            <button class="control-btn" onclick="showDemo('all')">Show All</button>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="canvas" width="1000" height="600"></canvas>
+        </div>
+
+        <div class="info-panel">
+            <h2>🚀 Real-Time Object Creation System</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Total Object Types</h3>
+                    <p id="object-count">16+</p>
+                </div>
+                <div class="info-item">
+                    <h3>Complex Shapes</h3>
+                    <p id="complex-count">5</p>
+                </div>
+                <div class="info-item">
+                    <h3>Asset Files</h3>
+                    <p id="asset-count">0</p>
+                </div>
+                <div class="info-item">
+                    <h3>Render Method</h3>
+                    <p>Canvas 2D</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 10px;">✨ Features</h3>
+            <ul class="feature-list">
+                <li><strong>No External Assets:</strong> All shapes generated in real-time using JavaScript Canvas API</li>
+                <li><strong>Lightweight:</strong> Single 20KB JavaScript file replaces hundreds of asset files</li>
+                <li><strong>Flexible:</strong> Easy to add new shapes, modify colors, and customize animations</li>
+                <li><strong>Performance:</strong> Direct canvas rendering is faster than loading/parsing SVG assets</li>
+                <li><strong>Scalable:</strong> Shapes scale perfectly at any resolution without quality loss</li>
+                <li><strong>Educational:</strong> Includes specialized biology (DNA, cells), chemistry (atoms, molecules), and physics (waves, springs) objects</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/shape-renderer.js"></script>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const renderer = new ShapeRenderer(canvas);
+
+        const demos = {
+            basic: [
+                { id: 'circle1', type: 'circle', x: 150, y: 150, radius: 50, fill: '#3b82f6', stroke: '#1e40af', strokeWidth: 3, label: 'Circle' },
+                { id: 'rect1', type: 'rect', x: 300, y: 150, width: 100, height: 80, fill: '#ef4444', stroke: '#991b1b', strokeWidth: 3, label: 'Rectangle' },
+                { id: 'ellipse1', type: 'ellipse', x: 500, y: 150, radiusX: 60, radiusY: 40, fill: '#10b981', stroke: '#047857', strokeWidth: 3, label: 'Ellipse' },
+                { id: 'arrow1', type: 'arrow', x: 700, y: 150, points: [0, 0, 120, 0], stroke: '#8b5cf6', strokeWidth: 4, label: 'Arrow' },
+                { id: 'polygon1', type: 'polygon', x: 150, y: 350, points: [0, -50, 50, 20, -50, 20], fill: '#f59e0b', stroke: '#d97706', strokeWidth: 3, label: 'Triangle' },
+                { id: 'line1', type: 'line', x: 300, y: 300, points: [0, 0, 100, 100], stroke: '#06b6d4', strokeWidth: 4, label: 'Line' },
+                { id: 'text1', type: 'text', x: 500, y: 350, text: 'Dynamic Text', fontSize: 24, fill: '#000', label: '' },
+            ],
+
+            physics: [
+                { id: 'spring1', type: 'spring', x: 150, y: 200, coils: 12, length: 150, amplitude: 15, stroke: '#6b7280', strokeWidth: 3, label: 'Spring' },
+                { id: 'wave1', type: 'wave', x: 150, y: 400, wavelength: 50, amplitude: 20, length: 250, stroke: '#06b6d4', strokeWidth: 3, label: 'Wave' },
+                { id: 'vector1', type: 'vector', x: 500, y: 200, magnitude: 100, angle: 45, stroke: '#ef4444', strokeWidth: 3, label: 'Vector' },
+                { id: 'particle1', type: 'particle', x: 700, y: 200, radius: 8, fill: '#fbbf24', glow: 15, label: 'Particle' },
+                { id: 'grid1', type: 'grid', x: 700, y: 400, width: 200, height: 200, spacing: 25, stroke: '#9ca3af', strokeWidth: 1 },
+            ],
+
+            biology: [
+                { id: 'dna1', type: 'complex_shape', shape: 'dna', x: 200, y: 300, height: 200, turns: 3, stroke: '#3b82f6', fill: '#ef4444', label: 'DNA Helix' },
+                { id: 'heart1', type: 'complex_shape', shape: 'heart', x: 400, y: 250, size: 50, fill: '#ef4444', stroke: '#991b1b', strokeWidth: 3, label: 'Heart' },
+                { id: 'cell1', type: 'complex_shape', shape: 'cell', x: 600, y: 300, width: 100, height: 80, fill: '#a5f3fc', stroke: '#0891b2', strokeWidth: 2, label: 'Cell' },
+                { id: 'cell2', type: 'complex_shape', shape: 'cell', x: 800, y: 300, width: 80, height: 60, fill: '#fef3c7', stroke: '#d97706', strokeWidth: 2, label: 'Neuron' },
+            ],
+
+            chemistry: [
+                { id: 'atom1', type: 'complex_shape', shape: 'atom', x: 200, y: 300, radius: 50, electrons: 3, fill: '#fbbf24', stroke: '#3b82f6', strokeWidth: 2, label: 'Atom (3e⁻)' },
+                { id: 'atom2', type: 'complex_shape', shape: 'atom', x: 450, y: 300, radius: 40, electrons: 2, fill: '#ef4444', stroke: '#10b981', strokeWidth: 2, label: 'Helium' },
+                { id: 'molecule1', type: 'complex_shape', shape: 'molecule', x: 700, y: 300, atoms: [
+                    { x: 0, y: 0, color: '#ef4444' },
+                    { x: 40, y: 0, color: '#3b82f6' },
+                    { x: 20, y: -35, color: '#22c55e' }
+                ], label: 'H₂O Molecule' },
+            ],
+
+            math: [
+                { id: 'gauge1', type: 'gauge', x: 200, y: 250, radius: 70, min: 0, max: 100, value: 65, stroke: '#e5e7eb', fill: '#4ade80', label: 'Gauge' },
+                { id: 'graph1', type: 'graph', x: 550, y: 300, width: 300, height: 200, data: [10, 30, 50, 40, 70, 60, 80], stroke: '#8b5cf6', label: 'Graph' },
+            ],
+
+            all: []
+        };
+
+        // Combine all demos for "Show All"
+        demos.all = [
+            ...demos.basic.map((obj, i) => ({ ...obj, x: obj.x * 0.7, y: obj.y * 0.5 + 50, scale: 0.6 })),
+            ...demos.physics.map((obj, i) => ({ ...obj, x: obj.x * 0.7 + 300, y: obj.y * 0.5 + 50, scale: 0.6 })),
+            ...demos.biology.map((obj, i) => ({ ...obj, x: obj.x * 0.5, y: obj.y * 0.6 + 250, scale: 0.5 })),
+            ...demos.chemistry.map((obj, i) => ({ ...obj, x: obj.x * 0.5 + 300, y: obj.y * 0.6 + 250, scale: 0.5 })),
+        ];
+
+        function showDemo(type) {
+            // Update button states
+            document.querySelectorAll('.control-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Clear and create new objects
+            renderer.clear();
+            
+            const objects = demos[type] || demos.basic;
+            objects.forEach(objData => {
+                renderer.createObject(objData);
+            });
+
+            // Render
+            renderer.renderAll();
+
+            // Update counts
+            document.getElementById('object-count').textContent = objects.length;
+            const complexCount = objects.filter(obj => obj.type === 'complex_shape').length;
+            document.getElementById('complex-count').textContent = complexCount;
+        }
+
+        // Show basic shapes on load
+        showDemo('basic');
+
+        // Animation loop for particles
+        let time = 0;
+        function animate() {
+            time += 0.05;
+            
+            // Update particles and waves
+            const particles = Array.from(renderer.objects.values()).filter(obj => obj.type === 'particle');
+            particles.forEach((particle, i) => {
+                const offset = i * Math.PI * 0.5;
+                particle.x = particle.x + Math.sin(time + offset) * 2;
+                particle.y = particle.y + Math.cos(time + offset) * 2;
+            });
+
+            const waves = Array.from(renderer.objects.values()).filter(obj => obj.type === 'wave');
+            waves.forEach((wave) => {
+                wave.phase = time;
+            });
+
+            renderer.renderAll();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

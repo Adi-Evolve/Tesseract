@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesseract Animation Gallery - 46 Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        .stat-item {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: white;
+            font-weight: bold;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            margin: 0 auto 30px;
+            display: block;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .card-category {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .card-formula {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .card-description {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            opacity: 0.8;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .modal-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .animation-canvas {
+            width: 100%;
+            height: 400px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .playback-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .play-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            font-size: 1em;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .stage-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stage-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stage-time {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            font-size: 1.5em;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Tesseract Animation Gallery</h1>
+            <p style="font-size: 1.2em; margin-top: 10px; opacity: 0.9;">Curated Educational Visualizations Dataset</p>
+            <div class="stats">
+                <div class="stat-item">📚 <span id="total-count">0</span> Examples</div>
+                <div class="stat-item">🔬 Physics</div>
+                <div class="stat-item">🧪 Chemistry</div>
+                <div class="stat-item">📐 Mathematics</div>
+                <div class="stat-item">🧬 Biology</div>
+            </div>
+        </header>
+
+        <input type="text" class="search-box" id="search" placeholder="🔍 Search by title, formula, or description...">
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="physics">Physics</button>
+            <button class="filter-btn" data-category="chemistry">Chemistry</button>
+            <button class="filter-btn" data-category="mathematics">Mathematics</button>
+            <button class="filter-btn" data-category="biology">Biology</button>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div class="no-results" id="no-results" style="display: none;">
+            No examples found matching your criteria.
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- PixiJS -->
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+    <script>
+        let dataset = [];
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let animationPlayer = null;
+
+        // Load dataset
+        async function loadDataset() {
+            try {
+                const response = await fetch('TRAINING_DATASET.json');
+                const data = await response.json();
+                dataset = data.examples;
+                document.getElementById('total-count').textContent = dataset.length;
+                renderGallery();
+            } catch (error) {
+                console.error('Error loading dataset:', error);
+                document.getElementById('gallery').innerHTML = '<p style="text-align:center;padding:60px;">Error loading dataset. Make sure TRAINING_DATASET.json is in the same directory.</p>';
+            }
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            const noResults = document.getElementById('no-results');
+            
+            const filtered = dataset.filter(ex => {
+                const category = ex.analysis.category.toLowerCase();
+                const matchesCategory = currentFilter === 'all' || category.includes(currentFilter);
+                
+                if (!searchQuery) return matchesCategory;
+                
+                const searchLower = searchQuery.toLowerCase();
+                const matchesSearch = 
+                    ex.analysis.title.toLowerCase().includes(searchLower) ||
+                    ex.analysis.description.toLowerCase().includes(searchLower) ||
+                    (ex.analysis.formula && ex.analysis.formula.toLowerCase().includes(searchLower));
+                
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                gallery.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            gallery.style.display = 'grid';
+            noResults.style.display = 'none';
+
+            gallery.innerHTML = filtered.map((ex, idx) => `
+                <div class="card" onclick="showDetails(${dataset.indexOf(ex)})">
+                    <div class="card-header">
+                        <div class="card-title">${ex.analysis.title}</div>
+                        <div class="card-category">${getCategoryIcon(ex.analysis.category)} ${ex.analysis.category}</div>
+                    </div>
+                    ${ex.analysis.formula ? `<div class="card-formula">${ex.analysis.formula}</div>` : ''}
+                    <div class="card-description">${ex.analysis.description}</div>
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <span class="icon">⏱️</span>
+                            <span>${ex.analysis.duration}s</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon">🎨</span>
+                            <span>${ex.objects ? ex.objects.length : 0} objects</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon">🎬</span>
+                            <span>${ex.animations ? ex.animations.length : 0} animations</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="icon">📍</span>
+                            <span>${ex.stages ? ex.stages.length : 0} stages</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            if (category.includes('physics')) return '🔬';
+            if (category.includes('chemistry')) return '🧪';
+            if (category.includes('mathematics')) return '📐';
+            if (category.includes('biology')) return '🧬';
+            return '📚';
+        }
+
+        function showDetails(index) {
+            const ex = dataset[index];
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+
+            modalBody.innerHTML = `
+                <h2 class="modal-title">${ex.analysis.title}</h2>
+                
+                <div class="modal-section">
+                    <div id="animation-canvas" class="animation-canvas"></div>
+                    <div class="playback-controls">
+                        <button class="play-btn" id="play-btn" onclick="togglePlayback()">▶ Play</button>
+                        <div class="progress-bar" onclick="seekAnimation(event)">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="time-display" id="time-display">0 / ${ex.analysis.duration}s</div>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>📋 Overview</h3>
+                    <p><strong>Category:</strong> ${ex.analysis.category}</p>
+                    <p><strong>Description:</strong> ${ex.analysis.description}</p>
+                    ${ex.analysis.formula ? `<p><strong>Formula:</strong> <code style="background: rgba(0,0,0,0.2); padding: 5px 10px; border-radius: 5px;">${ex.analysis.formula}</code></p>` : ''}
+                    <p><strong>Duration:</strong> ${ex.analysis.duration} seconds</p>
+                </div>
+
+                ${ex.analysis.process_flow ? `
+                <div class="modal-section">
+                    <h3>🎬 Process Flow</h3>
+                    ${ex.analysis.process_flow.map(pf => `
+                        <div style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                            <strong>${pf.scene}</strong> (${pf.time_start}s - ${pf.time_end}s)
+                            ${pf.description ? `<p style="margin-top: 8px; opacity: 0.9;">${pf.description}</p>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                ` : ''}
+
+                ${ex.stages ? `
+                <div class="modal-section">
+                    <h3>📍 Stages Timeline</h3>
+                    <div class="stage-timeline">
+                        ${ex.stages.map(stage => `
+                            <div class="stage-item">
+                                <div>
+                                    <strong>${stage.title}</strong>
+                                    ${stage.description ? `<p style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;">${stage.description}</p>` : ''}
+                                </div>
+                                <div class="stage-time">${stage.start}s - ${stage.end}s</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+
+                ${ex.objects ? `
+                <div class="modal-section">
+                    <h3>🎨 Objects (${ex.objects.length})</h3>
+                    <p>${ex.objects.map(obj => obj.id).join(', ')}</p>
+                </div>
+                ` : ''}
+
+                ${ex.narration ? `
+                <div class="modal-section">
+                    <h3>🎙️ Narration</h3>
+                    <p style="line-height: 1.8; font-style: italic;">"${ex.narration}"</p>
+                </div>
+                ` : ''}
+            `;
+
+            modal.style.display = 'block';
+            
+            // Initialize animation player
+            setTimeout(() => {
+                initializeAnimation(ex);
+            }, 100);
+        }
+
+        class AnimationPlayer {
+            constructor(container, example) {
+                this.container = container;
+                this.example = example;
+                this.currentTime = 0;
+                this.duration = example.analysis.duration;
+                this.isPlaying = false;
+                this.startTime = null;
+                this.pausedTime = 0;
+                this.objects = new Map();
+                this.initialState = new Map();
+                
+                this.initPixi();
+                this.setupObjects();
+            }
+
+            initPixi() {
+                // Create PixiJS app
+                this.app = new PIXI.Application({
+                    width: 800,
+                    height: 400,
+                    backgroundColor: 0x1e293b,
+                    antialias: true,
+                    resolution: window.devicePixelRatio || 1,
+                    autoDensity: true
+                });
+                
+                this.container.appendChild(this.app.view);
+                
+                // Create layers
+                this.mainLayer = new PIXI.Container();
+                this.app.stage.addChild(this.mainLayer);
+                
+                console.log('✅ PixiJS Animation Player initialized');
+            }
+
+            setupObjects() {
+                // Create all objects
+                if (this.example.objects) {
+                    this.example.objects.forEach(objData => {
+                        // Store initial state
+                        this.initialState.set(objData.id, { ...objData });
+                        
+                        // Create PixiJS graphics object
+                        const pixiObj = this.createPixiObject(objData);
+                        if (pixiObj) {
+                            pixiObj.userData = { ...objData };
+                            this.objects.set(objData.id, pixiObj);
+                            this.mainLayer.addChild(pixiObj);
+                        }
+                    });
+                }
+            }
+
+            createPixiObject(data) {
+                const graphics = new PIXI.Graphics();
+                
+                const x = data.x || 400;
+                const y = data.y || 200;
+                
+                switch (data.type) {
+                    case 'circle':
+                        graphics.beginFill(this.parseColor(data.fill || '#3b82f6'));
+                        if (data.stroke) {
+                            graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke));
+                        }
+                        graphics.drawCircle(0, 0, data.radius || 20);
+                        graphics.endFill();
+                        break;
+                    
+                    case 'rect':
+                        graphics.beginFill(this.parseColor(data.fill || '#ef4444'));
+                        if (data.stroke) {
+                            graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke));
+                        }
+                        const w = data.width || 100;
+                        const h = data.height || 100;
+                        graphics.drawRect(-w/2, -h/2, w, h);
+                        graphics.endFill();
+                        break;
+                    
+                    case 'spring':
+                        graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke || '#6b7280'));
+                        const coils = data.coils || 10;
+                        const length = data.length || 100;
+                        const amplitude = data.amplitude || 10;
+                        
+                        for (let i = 0; i <= coils * 4; i++) {
+                            const lx = (i / (coils * 4)) * length - length/2;
+                            const ly = amplitude * Math.sin(i * Math.PI / 2);
+                            if (i === 0) graphics.moveTo(lx, ly);
+                            else graphics.lineTo(lx, ly);
+                        }
+                        break;
+                    
+                    case 'wave':
+                        graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke || '#06b6d4'));
+                        const wavelength = data.wavelength || 50;
+                        const waveAmp = data.amplitude || 20;
+                        const waveLength = data.length || 200;
+                        const phase = data.phase || 0;
+                        
+                        for (let wx = 0; wx <= waveLength; wx += 2) {
+                            const wy = waveAmp * Math.sin((2 * Math.PI / wavelength) * wx + phase);
+                            if (wx === 0) graphics.moveTo(wx - waveLength/2, wy);
+                            else graphics.lineTo(wx - waveLength/2, wy);
+                        }
+                        break;
+                    
+                    case 'ellipse':
+                        graphics.beginFill(this.parseColor(data.fill || '#10b981'));
+                        if (data.stroke) {
+                            graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke));
+                        }
+                        graphics.drawEllipse(0, 0, data.radiusX || 50, data.radiusY || 30);
+                        graphics.endFill();
+                        break;
+                    
+                    case 'line':
+                        graphics.lineStyle(data.strokeWidth || 2, this.parseColor(data.stroke || '#000'));
+                        const points = data.points || [0, 0, 100, 0];
+                        graphics.moveTo(points[0], points[1]);
+                        for (let i = 2; i < points.length; i += 2) {
+                            graphics.lineTo(points[i], points[i + 1]);
+                        }
+                        break;
+                    
+                    case 'arrow':
+                        const arrowPoints = data.points || [0, 0, 100, 0];
+                        graphics.lineStyle(data.strokeWidth || 3, this.parseColor(data.stroke || '#ef4444'));
+                        graphics.moveTo(arrowPoints[0], arrowPoints[1]);
+                        graphics.lineTo(arrowPoints[2], arrowPoints[3]);
+                        
+                        // Arrowhead
+                        const angle = Math.atan2(arrowPoints[3] - arrowPoints[1], arrowPoints[2] - arrowPoints[0]);
+                        const headSize = 10;
+                        graphics.beginFill(this.parseColor(data.stroke || '#ef4444'));
+                        graphics.moveTo(arrowPoints[2], arrowPoints[3]);
+                        graphics.lineTo(
+                            arrowPoints[2] - headSize * Math.cos(angle - Math.PI / 6),
+                            arrowPoints[3] - headSize * Math.sin(angle - Math.PI / 6)
+                        );
+                        graphics.lineTo(
+                            arrowPoints[2] - headSize * Math.cos(angle + Math.PI / 6),
+                            arrowPoints[3] - headSize * Math.sin(angle + Math.PI / 6)
+                        );
+                        graphics.endFill();
+                        break;
+                    
+                    case 'gauge':
+                        const radius = data.radius || 50;
+                        const value = data.value || 0;
+                        const min = data.min || 0;
+                        const max = data.max || 100;
+                        
+                        // Outer arc
+                        graphics.lineStyle(8, 0xdddddd);
+                        graphics.arc(0, 0, radius, 0.75 * Math.PI, 0.25 * Math.PI);
+                        
+                        // Value arc
+                        const percentage = (value - min) / (max - min);
+                        const endAngle = 0.75 * Math.PI + percentage * 1.5 * Math.PI;
+                        graphics.lineStyle(8, this.parseColor(data.fill || '#4ade80'));
+                        graphics.arc(0, 0, radius, 0.75 * Math.PI, endAngle);
+                        
+                        // Needle
+                        const needleAngle = 0.75 * Math.PI + percentage * 1.5 * Math.PI;
+                        graphics.lineStyle(3, 0x000000);
+                        graphics.moveTo(0, 0);
+                        graphics.lineTo(
+                            (radius - 10) * Math.cos(needleAngle),
+                            (radius - 10) * Math.sin(needleAngle)
+                        );
+                        
+                        // Center dot
+                        graphics.beginFill(0x000000);
+                        graphics.drawCircle(0, 0, 5);
+                        graphics.endFill();
+                        break;
+                    
+                    case 'complex_shape':
+                        if (data.shape === 'heart') {
+                            const size = data.size || 30;
+                            graphics.beginFill(this.parseColor(data.fill || '#ef4444'));
+                            graphics.moveTo(0, size * 0.3);
+                            graphics.bezierCurveTo(-size * 0.5, -size * 0.3, -size, -size * 0.1, 0, size * 0.8);
+                            graphics.bezierCurveTo(size, -size * 0.1, size * 0.5, -size * 0.3, 0, size * 0.3);
+                            graphics.endFill();
+                        } else if (data.shape === 'atom') {
+                            // Nucleus
+                            graphics.beginFill(this.parseColor(data.fill || '#fbbf24'));
+                            graphics.drawCircle(0, 0, 8);
+                            graphics.endFill();
+                            
+                            // Electron orbits
+                            const electrons = data.electrons || 3;
+                            const atomRadius = data.radius || 30;
+                            for (let i = 0; i < electrons; i++) {
+                                const orbitAngle = (i / electrons) * Math.PI;
+                                graphics.lineStyle(1, this.parseColor(data.stroke || '#3b82f6'));
+                                graphics.drawEllipse(0, 0, atomRadius, atomRadius * 0.3, orbitAngle);
+                                
+                                // Electron
+                                graphics.beginFill(this.parseColor('#3b82f6'));
+                                graphics.drawCircle(atomRadius * Math.cos(orbitAngle), 0, 4);
+                                graphics.endFill();
+                            }
+                        } else if (data.shape === 'cell') {
+                            graphics.beginFill(this.parseColor(data.fill || '#a5f3fc'));
+                            graphics.lineStyle(2, this.parseColor(data.stroke || '#0891b2'));
+                            const cellW = data.width || 80;
+                            const cellH = data.height || 60;
+                            graphics.drawEllipse(0, 0, cellW/2, cellH/2);
+                            graphics.endFill();
+                            
+                            // Nucleus
+                            graphics.beginFill(0x4f46e5);
+                            graphics.drawCircle(0, 0, cellW * 0.2);
+                            graphics.endFill();
+                        }
+                        break;
+                    
+                    default:
+                        // Default to circle if unknown type
+                        graphics.beginFill(0x3b82f6);
+                        graphics.drawCircle(0, 0, 15);
+                        graphics.endFill();
+                }
+                
+                graphics.position.set(x, y);
+                graphics.alpha = data.opacity !== undefined ? data.opacity : 1;
+                
+                if (data.scale) {
+                    graphics.scale.set(data.scale);
+                }
+                
+                if (data.rotation) {
+                    graphics.rotation = data.rotation * Math.PI / 180;
+                }
+                
+                // Add label if exists
+                if (data.label) {
+                    const label = new PIXI.Text(data.label, {
+                        fontFamily: 'Arial',
+                        fontSize: 12,
+                        fill: 0xffffff,
+                        stroke: 0x000000,
+                        strokeThickness: 3
+                    });
+                    label.anchor.set(0.5);
+                    label.position.set(0, (data.radius || 20) + 20);
+                    graphics.addChild(label);
+                }
+                
+                return graphics;
+            }
+
+            parseColor(color) {
+                if (typeof color === 'number') return color;
+                if (color.startsWith('#')) {
+                    return parseInt(color.substring(1), 16);
+                }
+                if (color.startsWith('rgb')) {
+                    const match = color.match(/\d+/g);
+                    if (match && match.length >= 3) {
+                        return (parseInt(match[0]) << 16) + (parseInt(match[1]) << 8) + parseInt(match[2]);
+                    }
+                }
+                return 0x000000;
+            }
+
+            play() {
+                if (this.isPlaying) return;
+                
+                this.isPlaying = true;
+                this.startTime = performance.now() - this.pausedTime;
+                this.animate();
+                
+                document.getElementById('play-btn').innerHTML = '⏸ Pause';
+            }
+
+            pause() {
+                if (!this.isPlaying) return;
+                
+                this.isPlaying = false;
+                this.pausedTime = performance.now() - this.startTime;
+                
+                document.getElementById('play-btn').innerHTML = '▶ Play';
+            }
+
+            reset() {
+                this.pause();
+                this.currentTime = 0;
+                this.pausedTime = 0;
+                this.updateProgress();
+                this.resetObjects();
+            }
+
+            seek(time) {
+                const wasPlaying = this.isPlaying;
+                this.pause();
+                
+                this.currentTime = Math.max(0, Math.min(time, this.duration));
+                this.pausedTime = this.currentTime * 1000;
+                
+                this.applyAnimationsAtTime(this.currentTime);
+                this.updateProgress();
+                
+                if (wasPlaying) {
+                    this.play();
+                }
+            }
+
+            animate() {
+                if (!this.isPlaying) return;
+                
+                const now = performance.now();
+                this.currentTime = (now - this.startTime) / 1000;
+                
+                if (this.currentTime >= this.duration) {
+                    this.currentTime = this.duration;
+                    this.pause();
+                    this.updateProgress();
+                    return;
+                }
+                
+                this.applyAnimationsAtTime(this.currentTime);
+                this.updateProgress();
+                
+                requestAnimationFrame(() => this.animate());
+            }
+
+            resetObjects() {
+                this.objects.forEach((pixiObj, id) => {
+                    const initial = this.initialState.get(id);
+                    if (initial) {
+                        pixiObj.position.set(initial.x || 400, initial.y || 200);
+                        pixiObj.rotation = (initial.rotation || 0) * Math.PI / 180;
+                        pixiObj.scale.set(initial.scale || 1);
+                        pixiObj.alpha = initial.opacity !== undefined ? initial.opacity : 1;
+                    }
+                });
+            }
+
+            applyAnimationsAtTime(time) {
+                // Reset all objects to initial state
+                this.resetObjects();
+                
+                // Apply animations that are active at this time
+                if (this.example.animations) {
+                    this.example.animations.forEach(anim => {
+                        const start = anim.start || anim.from || 0;
+                        const duration = anim.duration || (anim.to - anim.from) || 1;
+                        const end = start + duration;
+                        
+                        if (time >= start && time <= end) {
+                            const progress = (time - start) / duration;
+                            this.applyAnimation(anim, progress);
+                        } else if (time > end) {
+                            // Apply final state
+                            this.applyAnimation(anim, 1);
+                        }
+                    });
+                }
+            }
+
+            applyAnimation(anim, progress) {
+                const obj = this.objects.get(anim.target);
+                if (!obj) return;
+                
+                const easeProgress = this.easeInOutCubic(progress);
+                const initial = this.initialState.get(anim.target);
+                
+                switch (anim.type) {
+                    case 'move':
+                    case 'slide_in':
+                        if (anim.toX !== undefined) {
+                            const startX = anim.fromX !== undefined ? anim.fromX : (initial.x || 400);
+                            obj.position.x = startX + (anim.toX - startX) * easeProgress;
+                        }
+                        if (anim.toY !== undefined) {
+                            const startY = anim.fromY !== undefined ? anim.fromY : (initial.y || 200);
+                            obj.position.y = startY + (anim.toY - startY) * easeProgress;
+                        }
+                        break;
+                        
+                    case 'rotate':
+                    case 'flip_horizontal':
+                        const startAngle = anim.fromAngle || 0;
+                        const endAngle = anim.toAngle || anim.angle || 180;
+                        obj.rotation = (startAngle + (endAngle - startAngle) * easeProgress) * Math.PI / 180;
+                        break;
+                        
+                    case 'scale':
+                        const startScale = anim.fromScale || initial.scale || 1;
+                        const endScale = anim.toScale || anim.scale || 1;
+                        const newScale = startScale + (endScale - startScale) * easeProgress;
+                        obj.scale.set(newScale);
+                        break;
+                        
+                    case 'fade_in':
+                        obj.alpha = easeProgress;
+                        break;
+                        
+                    case 'fade_out':
+                        obj.alpha = 1 - easeProgress;
+                        break;
+                        
+                    case 'glow':
+                        const intensity = anim.intensity || 0.5;
+                        const glowAmount = Math.sin(progress * Math.PI) * intensity;
+                        obj.alpha = Math.min(1, 0.7 + glowAmount);
+                        break;
+                    
+                    case 'follow':
+                        const master = this.objects.get(anim.master);
+                        if (master) {
+                            obj.position.x = master.position.x + (anim.offsetX || 0);
+                            obj.position.y = master.position.y + (anim.offsetY || 0);
+                        }
+                        break;
+                    
+                    case 'physics':
+                        if (anim.motion === 'projectile' && anim.params) {
+                            const p = anim.params;
+                            const t = progress * (anim.duration || 1);
+                            obj.position.x = p.startX + p.velocityX * t;
+                            obj.position.y = p.startY + p.velocityY * t + 0.5 * (p.gravity || 0.4) * t * t;
+                        }
+                        break;
+                }
+            }
+
+            easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            updateProgress() {
+                const progressPercent = (this.currentTime / this.duration) * 100;
+                document.getElementById('progress-fill').style.width = progressPercent + '%';
+                document.getElementById('time-display').textContent = 
+                    `${this.currentTime.toFixed(1)} / ${this.duration}s`;
+            }
+
+            destroy() {
+                this.pause();
+                if (this.app) {
+                    this.app.destroy(true, { children: true, texture: true });
+                }
+                this.objects.clear();
+            }
+        }
+
+        function initializeAnimation(example) {
+            const container = document.getElementById('animation-canvas');
+            if (!container) return;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Destroy previous player if exists
+            if (animationPlayer) {
+                animationPlayer.destroy();
+            }
+            
+            animationPlayer = new AnimationPlayer(container, example);
+        }
+
+        function togglePlayback() {
+            if (!animationPlayer) return;
+            
+            if (animationPlayer.isPlaying) {
+                animationPlayer.pause();
+            } else {
+                animationPlayer.play();
+            }
+        }
+
+        function seekAnimation(event) {
+            if (!animationPlayer) return;
+            
+            const progressBar = event.currentTarget;
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const percent = clickX / rect.width;
+            const time = percent * animationPlayer.duration;
+            
+            animationPlayer.seek(time);
+        }
+
+        function closeModal() {
+            if (animationPlayer) {
+                animationPlayer.destroy();
+                animationPlayer = null;
+            }
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.category;
+                renderGallery();
+            });
+        });
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Initialize
+        loadDataset();
+    </script>
+</body>
+</html>

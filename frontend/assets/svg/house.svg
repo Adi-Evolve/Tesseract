@@ -1,0 +1,22 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- House -->
+  
+  <!-- Roof -->
+  <path d="M 40 5 L 5 35 L 75 35 Z" fill="#9a3412" stroke="#7c2d12" stroke-width="2"/>
+  
+  <!-- Body -->
+  <rect x="15" y="35" width="50" height="40" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+  
+  <!-- Door -->
+  <rect x="33" y="55" width="14" height="20" fill="#9a3412"/>
+  <circle cx="44" cy="65" r="1.5" fill="#fbbf24"/>
+  
+  <!-- Window -->
+  <rect x="20" y="42" width="10" height="10" fill="#93c5fd" stroke="#60a5fa"/>
+  <line x1="25" y1="42" x2="25" y2="52" stroke="#60a5fa"/>
+  <line x1="20" y1="47" x2="30" y2="47" stroke="#60a5fa"/>
+  
+  <rect x="50" y="42" width="10" height="10" fill="#93c5fd" stroke="#60a5fa"/>
+  <line x1="55" y1="42" x2="55" y2="52" stroke="#60a5fa"/>
+  <line x1="50" y1="47" x2="60" y2="47" stroke="#60a5fa"/>
+</svg>

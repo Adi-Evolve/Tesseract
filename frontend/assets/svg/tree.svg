@@ -1,0 +1,20 @@
+<svg width="120" height="150" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tree with foliage -->
+  
+  <!-- Trunk -->
+  <rect x="50" y="70" width="20" height="80" fill="#92400e" stroke="#78350f" stroke-width="2" rx="3"/>
+  
+  <!-- Roots -->
+  <path d="M 50 145 Q 40 150 30 148" stroke="#78350f" stroke-width="3" fill="none"/>
+  <path d="M 70 145 Q 80 150 90 148" stroke="#78350f" stroke-width="3" fill="none"/>
+  
+  <!-- Foliage layers (bottom to top) -->
+  <ellipse cx="60" cy="75" rx="45" ry="35" fill="#15803d" opacity="0.7"/>
+  <ellipse cx="60" cy="60" rx="40" ry="32" fill="#16a34a" opacity="0.8"/>
+  <ellipse cx="60" cy="45" rx="35" ry="28" fill="#22c55e" opacity="0.9"/>
+  <ellipse cx="60" cy="32" rx="28" ry="22" fill="#4ade80" opacity="0.9"/>
+  
+  <!-- Highlights -->
+  <ellipse cx="50" cy="35" rx="12" ry="10" fill="#86efac" opacity="0.6"/>
+  <ellipse cx="70" cy="48" rx="10" ry="8" fill="#86efac" opacity="0.5"/>
+</svg>

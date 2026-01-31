@@ -1,0 +1,96 @@
+{
+  "dataset_info": {
+    "name": "Tesseract V6 - Teaching-Quality Educational Visualization Dataset",
+    "version": "3.0",
+    "date_created": "2026-01-08",
+    "total_examples": 1,
+    "categories": [
+      "physics"
+    ],
+    "format": "JSON - Compatible with LangGraph workflow (Analyze → Objects → Animations → Stages → Compile)",
+    "description": "Teaching-quality educational animations with multiple scenarios, rich labeling, and progressive storytelling. Generated using enhanced teaching prompt template. Average quality score: 8.7/10",
+    "quality_metrics": {
+      "average_score": 8.7,
+      "excellent_8_10": 1,
+      "good_6_8": 0,
+      "fair_4_6": 0,
+      "poor_0_4": 0
+    },
+    "date_updated": "2026-01-08"
+  },
+  "examples": [
+    {
+      "id": 1,
+      "analysis": {
+        "title": "The Doppler Effect - Sound & Motion",
+        "category": "physics",
+        "description": "Visualizes how wave frequency changes based on the motion of the source relative to an observer.",
+        "formula": "f = f₀ (v / v ± vₛ)",
+        "duration": 38
+      },
+      "objects": [
+        {"id":"title","type":"text","x":400,"y":50,"text":"The Doppler Effect","fontSize":24,"fill":"#1e40af","opacity":0},
+        {"id":"observer","type":"circle","x":650,"y":200,"radius":10,"fill":"#10b981","stroke":"#059669","strokeWidth":2,"label":"Ear","opacity":0},
+        {"id":"source1","type":"circle","x":200,"y":200,"radius":15,"fill":"#ef4444","stroke":"#b91c1c","strokeWidth":2,"label":"Source","opacity":0},
+        {"id":"wave1_1","type":"circle","x":200,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"wave1_2","type":"circle","x":200,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"wave1_3","type":"circle","x":200,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"label_stat","type":"text","x":200,"y":150,"text":"Stationary Source","fontSize":16,"fill":"#1e40af","opacity":0},
+        {"id":"freq_stat","type":"text","x":200,"y":300,"text":"Frequency: Constant","fontSize":14,"fill":"#6b7280","opacity":0},
+        {"id":"source2","type":"circle","x":100,"y":200,"radius":15,"fill":"#ef4444","stroke":"#b91c1c","strokeWidth":2,"label":"Moving","opacity":0},
+        {"id":"wave2_1","type":"circle","x":100,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"wave2_2","type":"circle","x":100,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"wave2_3","type":"circle","x":100,"y":200,"radius":0,"fill":"transparent","stroke":"#60a5fa","strokeWidth":2,"opacity":0},
+        {"id":"label_move","type":"text","x":400,"y":100,"text":"Moving Source ->","fontSize":16,"fill":"#ef4444","opacity":0},
+        {"id":"high_pitch","type":"text","x":550,"y":150,"text":"High Pitch (Compressed)","fontSize":14,"fill":"#22c55e","opacity":0},
+        {"id":"low_pitch","type":"text","x":150,"y":150,"text":"Low Pitch (Stretched)","fontSize":14,"fill":"#f59e0b","opacity":0},
+        {"id":"formula_box","type":"rect","x":400,"y":300,"width":280,"height":60,"fill":"#1e40af","stroke":"#1e3a8a","strokeWidth":3,"opacity":0},
+        {"id":"formula_text","type":"text","x":400,"y":300,"text":"High Freq = Source Approaching","fontSize":18,"fill":"#ffffff","opacity":0}
+      ],
+      "animations": [
+        {"target":"title","type":"fade_in","start":0,"duration":2},
+        {"target":"observer","type":"fade_in","start":1,"duration":2},
+        {"target":"label_stat","type":"fade_in","start":5,"duration":1},
+        {"target":"source1","type":"fade_in","start":5.5,"duration":1},
+        {"target":"freq_stat","type":"fade_in","start":6,"duration":1},
+        {"target":"wave1_1","type":"fade_in","start":6,"duration":0.1},
+        {"target":"wave1_1","type":"scale","start":6,"duration":4,"toScale":15},
+        {"target":"wave1_1","type":"fade_out","start":9,"duration":1},
+        {"target":"wave1_2","type":"fade_in","start":7,"duration":0.1},
+        {"target":"wave1_2","type":"scale","start":7,"duration":4,"toScale":15},
+        {"target":"wave1_2","type":"fade_out","start":10,"duration":1},
+        {"target":"wave1_3","type":"fade_in","start":8,"duration":0.1},
+        {"target":"wave1_3","type":"scale","start":8,"duration":4,"toScale":15},
+        {"target":"wave1_3","type":"fade_out","start":11,"duration":1},
+        {"target":"label_stat","type":"fade_out","start":14,"duration":1},
+        {"target":"source1","type":"fade_out","start":14,"duration":1},
+        {"target":"freq_stat","type":"fade_out","start":14,"duration":1},
+        {"target":"label_move","type":"fade_in","start":15,"duration":1},
+        {"target":"source2","type":"fade_in","start":15,"duration":1},
+        {"target":"source2","type":"move","start":16,"duration":10,"toX":600,"toY":200},
+        {"target":"wave2_1","type":"fade_in","start":17,"duration":0.1},
+        {"target":"wave2_1","type":"scale","start":17,"duration":5,"toScale":15},
+        {"target":"wave2_1","type":"fade_out","start":21,"duration":1},
+        {"target":"wave2_2","type":"fade_in","start":19,"duration":0.1},
+        {"target":"wave2_2","type":"scale","start":19,"duration":5,"toScale":12},
+        {"target":"wave2_2","type":"fade_out","start":23,"duration":1},
+        {"target":"wave2_3","type":"fade_in","start":21,"duration":0.1},
+        {"target":"wave2_3","type":"scale","start":21,"duration":5,"toScale":9},
+        {"target":"wave2_3","type":"fade_out","start":25,"duration":1},
+        {"target":"high_pitch","type":"fade_in","start":22,"duration":1},
+        {"target":"high_pitch","type":"glow","start":23,"duration":2,"intensity":0.5},
+        {"target":"low_pitch","type":"fade_in","start":22,"duration":1},
+        {"target":"formula_box","type":"fade_in","start":30,"duration":1},
+        {"target":"formula_text","type":"fade_in","start":31,"duration":1},
+        {"target":"formula_box","type":"scale","start":32,"duration":2,"toScale":1.1}
+      ],
+      "stages": [
+        {"title":"Introduction","start":0,"end":5,"description":"Concept Intro"},
+        {"title":"Stationary","start":5,"end":15,"description":"Equal spacing"},
+        {"title":"Moving Source","start":15,"end":28,"description":"Doppler Shift"},
+        {"title":"Summary","start":28,"end":38,"description":"Relationship"}
+      ],
+      "narration":"The Doppler Effect explains why a siren sounds different as it passes you. First, consider a stationary source. It emits sound waves that spread out evenly in all directions like ripples in a pond. The frequency is constant. Now, watch what happens when the source moves. As it chases its own waves, the waves in front get compressed, creating a higher frequency or pitch. Behind it, the waves are stretched out, creating a lower pitch. This shift in frequency caused by motion is the Doppler Effect."
+    }
+  ]
+}

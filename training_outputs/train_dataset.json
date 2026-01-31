@@ -1,0 +1,3630 @@
+{
+  "examples": [
+    {
+      "id": 1,
+      "analysis": {
+        "title": "Faraday's Law of Induction",
+        "category": "physics (electromagnetism)",
+        "description": "Demonstrates that a changing magnetic field within a closed loop induces an electromotive force (EMF).",
+        "formula": "EMF = -N * (ΔΦ / Δt)",
+        "duration": 75,
+        "elements": [
+          "coil_loop",
+          "galvanometer",
+          "magnet_bar",
+          "field_lines",
+          "electrons",
+          "light_bulb"
+        ],
+        "process_flow": [
+          {
+            "scene": "Apparatus Setup",
+            "time_start": 0,
+            "time_end": 15,
+            "elements_involved": [
+              "coil_loop",
+              "galvanometer",
+              "light_bulb"
+            ],
+            "description": "A copper coil is connected to a meter and a bulb. No power source is attached."
+          },
+          {
+            "scene": "Static Field (No Induction)",
+            "time_start": 15,
+            "time_end": 25,
+            "elements_involved": [
+              "magnet_bar",
+              "field_lines"
+            ],
+            "description": "A magnet with visible field lines sits stationary near the coil. No current flows."
+          },
+          {
+            "scene": "Slow Entry (Small Current)",
+            "time_start": 25,
+            "time_end": 45,
+            "elements_involved": [
+              "magnet_bar",
+              "galvanometer",
+              "light_bulb"
+            ],
+            "description": "The magnet moves slowly into the coil. The needle moves slightly; the bulb glows dimly."
+          },
+          {
+            "scene": "Rapid Exit (Large Current)",
+            "time_start": 45,
+            "time_end": 60,
+            "elements_involved": [
+              "magnet_bar",
+              "galvanometer",
+              "light_bulb"
+            ],
+            "description": "The magnet is pulled out quickly. The needle spikes in the opposite direction; the bulb flashes brightly."
+          },
+          {
+            "scene": "Polarity Reversal",
+            "time_start": 60,
+            "time_end": 75,
+            "elements_involved": [
+              "magnet_bar",
+              "galvanometer"
+            ],
+            "description": "Flipping the magnet reverses the direction of the induced current (Lenz's Law implications)."
+          }
+        ],
+        "visual_details": {
+          "field_lines_appearance": "Translucent cyan curves emerging from N pole to S pole",
+          "coil_appearance": "Tightly wound copper helix",
+          "galvanometer_appearance": "Analog dial with needle resting at center zero"
+        }
+      },
+      "objects": [
+        {
+          "id": "coil",
+          "type": "asset",
+          "asset": "copper_coil_side_view",
+          "x": 400,
+          "y": 300,
+          "scale": 2.0
+        },
+        {
+          "id": "magnet",
+          "type": "asset",
+          "asset": "bar_magnet",
+          "x": 100,
+          "y": 300,
+          "scale": 1.2,
+          "label": "N ----- S"
+        },
+        {
+          "id": "field_lines",
+          "type": "image",
+          "asset": "magnetic_field_overlay",
+          "x": 100,
+          "y": 300,
+          "scale": 1.5,
+          "opacity": 0.5
+        },
+        {
+          "id": "meter",
+          "type": "gauge",
+          "x": 400,
+          "y": 500,
+          "min": -10,
+          "max": 10,
+          "value": 0,
+          "label": "Current (I)"
+        },
+        {
+          "id": "bulb",
+          "type": "asset",
+          "asset": "lightbulb_off",
+          "x": 550,
+          "y": 500,
+          "scale": 0.8
+        }
+      ],
+      "animations": [
+        {
+          "target": "coil",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "target": "meter",
+          "type": "fade_in",
+          "start": 2,
+          "duration": 2
+        },
+        {
+          "target": "magnet",
+          "type": "slide_in",
+          "start": 10,
+          "duration": 5,
+          "fromX": -100,
+          "toX": 100
+        },
+        {
+          "target": "field_lines",
+          "type": "follow",
+          "master": "magnet",
+          "start": 10,
+          "duration": 65
+        },
+        {
+          "target": "magnet",
+          "type": "move",
+          "start": 25,
+          "duration": 10,
+          "toX": 350,
+          "toY": 300
+        },
+        {
+          "target": "meter",
+          "type": "animate_value",
+          "start": 25,
+          "duration": 10,
+          "values": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "target": "bulb",
+          "type": "glow",
+          "start": 26,
+          "duration": 8,
+          "color": "#fbbf24",
+          "intensity": 0.3
+        },
+        {
+          "target": "meter",
+          "type": "set_value",
+          "start": 35,
+          "duration": 10,
+          "value": 0,
+          "description": "No change in flux = No current"
+        },
+        {
+          "target": "magnet",
+          "type": "move",
+          "start": 45,
+          "duration": 3,
+          "toX": 100,
+          "toY": 300
+        },
+        {
+          "target": "meter",
+          "type": "animate_value",
+          "start": 45,
+          "duration": 3,
+          "values": [
+            0,
+            -9,
+            0
+          ]
+        },
+        {
+          "target": "bulb",
+          "type": "glow",
+          "start": 45,
+          "duration": 2,
+          "color": "#fbbf24",
+          "intensity": 1.0
+        },
+        {
+          "target": "magnet",
+          "type": "flip_horizontal",
+          "start": 60,
+          "duration": 2
+        }
+      ],
+      "stages": [
+        {
+          "title": "Circuit Check",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "title": "Magnetic Flux Introduction",
+          "start": 15,
+          "end": 25
+        },
+        {
+          "title": "Slow Induction",
+          "start": 25,
+          "end": 45,
+          "description": "Low EMF generated"
+        },
+        {
+          "title": "Rapid Induction",
+          "start": 45,
+          "end": 60,
+          "description": "High EMF generated due to fast Δt"
+        },
+        {
+          "title": "Lenz's Law",
+          "start": 60,
+          "end": 75
+        }
+      ],
+      "narration": "This is Faraday's Law of Induction. We have a copper coil connected to a meter and a bulb, but no battery. Watch what happens when we introduce a magnetic field. When the magnet is stationary, nothing happens—electricity requires *change*. Now, watch as we push the magnet in slowly. The magnetic field passing through the coil changes, inducing a small current, lighting the bulb dimly. But if we pull it out quickly? The change is rapid! This creates a much stronger voltage, spiking the meter and flashing the bulb brightly. The direction of movement also dictates the direction of the current."
+    },
+    {
+      "id": 2,
+      "analysis": {
+        "title": "Projectile Motion: Vector Analysis",
+        "category": "physics (kinematics)",
+        "description": "A detailed breakdown of 2D kinematics showing how horizontal velocity remains constant while vertical velocity changes due to gravity.",
+        "formula": "y = y₀ + v₀y*t - 0.5*g*t² | Vx = constant",
+        "duration": 90,
+        "elements": [
+          "cannon",
+          "cannonball",
+          "ground",
+          "vector_vx",
+          "vector_vy",
+          "vector_total",
+          "trajectory_line",
+          "target"
+        ],
+        "process_flow": [
+          {
+            "scene": "Setup & Launch",
+            "time_start": 0,
+            "time_end": 15,
+            "elements_involved": [
+              "cannon",
+              "cannonball",
+              "target"
+            ],
+            "description": "A cannon angles at 45 degrees. The target is placed at calculated range."
+          },
+          {
+            "scene": "Vector Decomposition",
+            "time_start": 15,
+            "time_end": 30,
+            "elements_involved": [
+              "cannonball",
+              "vector_vx",
+              "vector_vy"
+            ],
+            "description": "Before firing, the launch velocity is split into Horizontal (Vx) and Vertical (Vy) components."
+          },
+          {
+            "scene": "The Ascent",
+            "time_start": 30,
+            "time_end": 55,
+            "elements_involved": [
+              "cannonball",
+              "vector_vx",
+              "vector_vy",
+              "trajectory_line"
+            ],
+            "description": "The ball rises. Vx stays the same size. Vy shrinks as gravity opposes it."
+          },
+          {
+            "scene": "The Apex",
+            "time_start": 55,
+            "time_end": 65,
+            "elements_involved": [
+              "cannonball",
+              "vector_vy"
+            ],
+            "description": "At the peak height, vertical velocity is zero. The ball is momentarily moving purely horizontally."
+          },
+          {
+            "scene": "The Descent & Impact",
+            "time_start": 65,
+            "time_end": 90,
+            "elements_involved": [
+              "cannonball",
+              "vector_vy",
+              "target"
+            ],
+            "description": "Gravity accelerates the ball downward. Vy grows larger in the negative direction until impact."
+          }
+        ],
+        "visual_details": {
+          "cannon_appearance": "Classic black iron cannon on wooden wheels, pixel style",
+          "trajectory_appearance": "Dotted white line tracing the path",
+          "vector_colors": "Vx = Blue, Vy = Red, Vtotal = Green"
+        }
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "rect",
+          "x": 0,
+          "y": 550,
+          "width": 800,
+          "height": 50,
+          "fill": "#2d3436",
+          "stroke": "#000000"
+        },
+        {
+          "id": "cannon",
+          "type": "asset",
+          "asset": "cannon",
+          "x": 100,
+          "y": 500,
+          "scale": 1.5,
+          "rotation": -45
+        },
+        {
+          "id": "cannonball",
+          "type": "circle",
+          "x": 100,
+          "y": 500,
+          "radius": 10,
+          "fill": "#000000",
+          "label": "Mass (m)"
+        },
+        {
+          "id": "target",
+          "type": "asset",
+          "asset": "target_board",
+          "x": 700,
+          "y": 500,
+          "scale": 1.0
+        },
+        {
+          "id": "vec_vx",
+          "type": "arrow",
+          "x": 100,
+          "y": 500,
+          "points": [
+            0,
+            0,
+            80,
+            0
+          ],
+          "stroke": "#3b82f6",
+          "strokeWidth": 4,
+          "label": "Vx"
+        },
+        {
+          "id": "vec_vy",
+          "type": "arrow",
+          "x": 100,
+          "y": 500,
+          "points": [
+            0,
+            0,
+            0,
+            -80
+          ],
+          "stroke": "#ef4444",
+          "strokeWidth": 4,
+          "label": "Vy"
+        }
+      ],
+      "animations": [
+        {
+          "target": "cannon",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 2
+        },
+        {
+          "target": "ground",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "target",
+          "type": "fade_in",
+          "start": 2,
+          "duration": 1
+        },
+        {
+          "target": "cannon",
+          "type": "rotate",
+          "start": 5,
+          "duration": 5,
+          "angle": -45,
+          "origin": [
+            100,
+            520
+          ]
+        },
+        {
+          "target": "vec_vx",
+          "type": "fade_in",
+          "start": 16,
+          "duration": 2
+        },
+        {
+          "target": "vec_vy",
+          "type": "fade_in",
+          "start": 18,
+          "duration": 2
+        },
+        {
+          "target": "cannonball",
+          "type": "physics",
+          "motion": "projectile",
+          "start": 30,
+          "duration": 50,
+          "params": {
+            "startX": 100,
+            "startY": 500,
+            "velocityX": 12,
+            "velocityY": -12,
+            "gravity": 0.4
+          }
+        },
+        {
+          "target": "vec_vx",
+          "type": "follow",
+          "master": "cannonball",
+          "offsetX": 0,
+          "offsetY": 0,
+          "start": 30,
+          "duration": 50
+        },
+        {
+          "target": "vec_vy",
+          "type": "follow",
+          "master": "cannonball",
+          "offsetX": 0,
+          "offsetY": 0,
+          "start": 30,
+          "duration": 50
+        },
+        {
+          "target": "vec_vy",
+          "type": "resize_arrow",
+          "start": 30,
+          "duration": 25,
+          "startLength": 80,
+          "endLength": 0,
+          "description": "Vy shrinks to zero at apex"
+        },
+        {
+          "target": "vec_vy",
+          "type": "resize_arrow",
+          "start": 55,
+          "duration": 25,
+          "startLength": 0,
+          "endLength": -80,
+          "description": "Vy grows downwards during fall"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Initialization",
+          "start": 0,
+          "end": 15,
+          "description": "Setting launch angle"
+        },
+        {
+          "title": "Vector Split",
+          "start": 15,
+          "end": 30,
+          "description": "Analyzing X and Y components"
+        },
+        {
+          "title": "Ascent (Gravity works against Vy)",
+          "start": 30,
+          "end": 55,
+          "description": "Speed decreases vertically"
+        },
+        {
+          "title": "Apex (Vy = 0)",
+          "start": 55,
+          "end": 65,
+          "description": "Maximum height reached"
+        },
+        {
+          "title": "Descent (Gravity aids Vy)",
+          "start": 65,
+          "end": 90,
+          "description": "Speed increases vertically"
+        }
+      ],
+      "narration": "Let's analyze projectile motion. We begin by setting our cannon to a 45-degree angle. Before firing, notice how the launch force isn't just one number; it's composed of horizontal velocity, V-X in blue, and vertical velocity, V-Y in red. As the ball fires, watch the vectors. The blue horizontal arrow never changes length because gravity doesn't act sideways. However, the red vertical arrow shrinks as the ball rises, fighting gravity. At the exact peak, or apex, the red arrow disappears—vertical velocity is zero. Then, as it falls, gravity accelerates it downward, and the red arrow grows again until impact."
+    },
+    {
+      "analysis": {
+        "title": "Complex Numbers and the Argand Plane",
+        "category": "mathematics",
+        "description": "Complex numbers extend the real number system by introducing the imaginary unit i, where i² = −1. They can be represented geometrically on the Argand plane.",
+        "formula": "z = a + ib,  i² = −1",
+        "duration": 90,
+        "elements": [
+          "x_axis",
+          "y_axis",
+          "complex_point",
+          "vector_arrow",
+          "rotation_arc"
+        ],
+        "process_flow": [
+          {
+            "scene": "Introducing the Imaginary Axis",
+            "time_start": 0,
+            "time_end": 20,
+            "elements_involved": [
+              "x_axis",
+              "y_axis"
+            ],
+            "description": "The real axis and imaginary axis form a two-dimensional plane called the Argand plane."
+          },
+          {
+            "scene": "Plotting a Complex Number",
+            "time_start": 20,
+            "time_end": 45,
+            "elements_involved": [
+              "complex_point",
+              "vector_arrow"
+            ],
+            "description": "A complex number z = a + ib is plotted as a point, with horizontal distance a and vertical distance b."
+          },
+          {
+            "scene": "Magnitude and Argument",
+            "time_start": 45,
+            "time_end": 70,
+            "elements_involved": [
+              "vector_arrow",
+              "rotation_arc"
+            ],
+            "description": "The magnitude represents distance from origin, while the argument is the angle with the real axis."
+          },
+          {
+            "scene": "Rotation Interpretation",
+            "time_start": 70,
+            "time_end": 90,
+            "elements_involved": [
+              "rotation_arc",
+              "complex_point"
+            ],
+            "description": "Multiplying by i rotates a complex number by 90 degrees counterclockwise."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "x_axis",
+          "type": "line",
+          "points": [
+            0,
+            300,
+            800,
+            300
+          ],
+          "stroke": "#334155",
+          "strokeWidth": 2,
+          "label": "Real Axis"
+        },
+        {
+          "id": "y_axis",
+          "type": "line",
+          "points": [
+            400,
+            0,
+            400,
+            600
+          ],
+          "stroke": "#334155",
+          "strokeWidth": 2,
+          "label": "Imaginary Axis"
+        },
+        {
+          "id": "complex_point",
+          "type": "circle",
+          "x": 550,
+          "y": 200,
+          "radius": 8,
+          "fill": "#2563eb",
+          "label": "z = 3 + 2i"
+        },
+        {
+          "id": "vector_arrow",
+          "type": "arrow",
+          "x": 400,
+          "y": 300,
+          "points": [
+            0,
+            0,
+            150,
+            -100
+          ],
+          "stroke": "#16a34a",
+          "strokeWidth": 3
+        },
+        {
+          "id": "rotation_arc",
+          "type": "arc",
+          "x": 400,
+          "y": 300,
+          "radius": 120,
+          "startAngle": 0,
+          "endAngle": 1.57,
+          "stroke": "#f59e0b",
+          "strokeWidth": 3
+        }
+      ],
+      "animations": [
+        {
+          "target": "x_axis",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "y_axis",
+          "type": "fade_in",
+          "start": 1,
+          "duration": 1
+        },
+        {
+          "target": "complex_point",
+          "type": "fade_in",
+          "start": 22,
+          "duration": 1
+        },
+        {
+          "target": "vector_arrow",
+          "type": "grow",
+          "start": 25,
+          "duration": 3
+        },
+        {
+          "target": "rotation_arc",
+          "type": "draw",
+          "start": 50,
+          "duration": 5
+        },
+        {
+          "target": "complex_point",
+          "type": "rotate",
+          "start": 70,
+          "duration": 8,
+          "angle": 90,
+          "origin": [
+            400,
+            300
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "title": "Argand Plane",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "title": "Plotting z",
+          "start": 20,
+          "end": 45
+        },
+        {
+          "title": "Magnitude & Argument",
+          "start": 45,
+          "end": 70
+        },
+        {
+          "title": "Rotation by i",
+          "start": 70,
+          "end": 90
+        }
+      ],
+      "narration": "Complex numbers are represented on the Argand plane. The horizontal axis represents real values, while the vertical axis represents imaginary values. A complex number z equals a plus ib and appears as a point. The distance from the origin gives its magnitude, and the angle with the real axis gives its argument. Multiplying by i causes a rotation of ninety degrees, revealing a deep geometric meaning behind complex multiplication."
+    },
+    {
+      "analysis": {
+        "title": "Trigonometry and the Unit Circle",
+        "category": "mathematics",
+        "description": "Trigonometric functions like sine and cosine are defined using angles on the unit circle.",
+        "formula": "sinθ = y, cosθ = x",
+        "duration": 100,
+        "elements": [
+          "circle",
+          "radius_line",
+          "angle_arc",
+          "projection_x",
+          "projection_y"
+        ],
+        "process_flow": [
+          {
+            "scene": "Unit Circle Setup",
+            "time_start": 0,
+            "time_end": 25,
+            "elements_involved": [
+              "circle"
+            ],
+            "description": "A circle of radius 1 centered at the origin defines the unit circle."
+          },
+          {
+            "scene": "Angle and Radius",
+            "time_start": 25,
+            "time_end": 55,
+            "elements_involved": [
+              "radius_line",
+              "angle_arc"
+            ],
+            "description": "An angle is measured from the positive x-axis to a radius."
+          },
+          {
+            "scene": "Sine and Cosine Projections",
+            "time_start": 55,
+            "time_end": 80,
+            "elements_involved": [
+              "projection_x",
+              "projection_y"
+            ],
+            "description": "Cosine is the horizontal projection, sine is the vertical projection."
+          },
+          {
+            "scene": "Angle Sweep",
+            "time_start": 80,
+            "time_end": 100,
+            "elements_involved": [
+              "radius_line"
+            ],
+            "description": "As the angle changes, sine and cosine values vary continuously."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "circle",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 180,
+          "stroke": "#334155",
+          "strokeWidth": 2
+        },
+        {
+          "id": "radius_line",
+          "type": "line",
+          "points": [
+            400,
+            300,
+            580,
+            300
+          ],
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "angle_arc",
+          "type": "arc",
+          "x": 400,
+          "y": 300,
+          "radius": 60,
+          "startAngle": 0,
+          "endAngle": 0.78,
+          "stroke": "#f59e0b",
+          "strokeWidth": 3
+        },
+        {
+          "id": "projection_x",
+          "type": "line",
+          "points": [
+            580,
+            300,
+            580,
+            300
+          ],
+          "stroke": "#16a34a",
+          "strokeWidth": 2,
+          "label": "cosθ"
+        },
+        {
+          "id": "projection_y",
+          "type": "line",
+          "points": [
+            580,
+            300,
+            580,
+            180
+          ],
+          "stroke": "#dc2626",
+          "strokeWidth": 2,
+          "label": "sinθ"
+        }
+      ],
+      "animations": [
+        {
+          "target": "circle",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "radius_line",
+          "type": "rotate",
+          "start": 25,
+          "duration": 30,
+          "angle": 90,
+          "origin": [
+            400,
+            300
+          ]
+        },
+        {
+          "target": "projection_x",
+          "type": "grow",
+          "start": 55,
+          "duration": 5
+        },
+        {
+          "target": "projection_y",
+          "type": "grow",
+          "start": 60,
+          "duration": 5
+        }
+      ],
+      "stages": [
+        {
+          "title": "Unit Circle",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "title": "Angle Definition",
+          "start": 25,
+          "end": 55
+        },
+        {
+          "title": "sin and cos",
+          "start": 55,
+          "end": 80
+        },
+        {
+          "title": "Continuous Change",
+          "start": 80,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Continuity and Differentiability",
+        "category": "mathematics",
+        "description": "Continuity means a function has no breaks, while differentiability means it has a well-defined slope at a point.",
+        "formula": "f'(x) = lim(h→0) [f(x+h) − f(x)] / h",
+        "duration": 110,
+        "elements": [
+          "graph_curve",
+          "point",
+          "tangent_line",
+          "gap_marker"
+        ],
+        "process_flow": [
+          {
+            "scene": "Continuous Curve",
+            "time_start": 0,
+            "time_end": 40,
+            "elements_involved": [
+              "graph_curve"
+            ],
+            "description": "A smooth curve without breaks represents continuity."
+          },
+          {
+            "scene": "Discontinuity",
+            "time_start": 40,
+            "time_end": 65,
+            "elements_involved": [
+              "gap_marker"
+            ],
+            "description": "A jump or hole breaks continuity."
+          },
+          {
+            "scene": "Differentiable Point",
+            "time_start": 65,
+            "time_end": 90,
+            "elements_involved": [
+              "point",
+              "tangent_line"
+            ],
+            "description": "A tangent line exists only where the function is differentiable."
+          },
+          {
+            "scene": "Non-differentiable Corner",
+            "time_start": 90,
+            "time_end": 110,
+            "elements_involved": [
+              "graph_curve"
+            ],
+            "description": "Sharp corners prevent differentiability even if continuity holds."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "graph_curve",
+          "type": "path",
+          "path": "M100 400 Q250 200 400 300 T700 250",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "point",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 6,
+          "fill": "#16a34a"
+        },
+        {
+          "id": "tangent_line",
+          "type": "line",
+          "points": [
+            350,
+            320,
+            450,
+            280
+          ],
+          "stroke": "#f59e0b",
+          "strokeWidth": 2
+        },
+        {
+          "id": "gap_marker",
+          "type": "circle",
+          "x": 550,
+          "y": 260,
+          "radius": 8,
+          "stroke": "#dc2626",
+          "strokeWidth": 2
+        }
+      ],
+      "animations": [
+        {
+          "target": "graph_curve",
+          "type": "draw",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "target": "gap_marker",
+          "type": "fade_in",
+          "start": 42,
+          "duration": 1
+        },
+        {
+          "target": "point",
+          "type": "pulse",
+          "start": 65,
+          "duration": 5
+        },
+        {
+          "target": "tangent_line",
+          "type": "fade_in",
+          "start": 70,
+          "duration": 2
+        }
+      ],
+      "stages": [
+        {
+          "title": "Continuity",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "title": "Discontinuity",
+          "start": 40,
+          "end": 65
+        },
+        {
+          "title": "Differentiability",
+          "start": 65,
+          "end": 90
+        },
+        {
+          "title": "Corners",
+          "start": 90,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Limits and the Idea of Approaching",
+        "category": "mathematics",
+        "description": "A limit describes the value a function approaches as the input approaches a certain point.",
+        "formula": "lim (x→a) f(x) = L",
+        "duration": 100,
+        "elements": [
+          "graph_curve",
+          "approach_point",
+          "left_arrow",
+          "right_arrow"
+        ],
+        "process_flow": [
+          {
+            "scene": "Function Graph",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "graph_curve"
+            ],
+            "description": "A function is drawn over a range of x-values."
+          },
+          {
+            "scene": "Approaching from Left",
+            "time_start": 30,
+            "time_end": 55,
+            "elements_involved": [
+              "left_arrow"
+            ],
+            "description": "The x-value approaches a point from the left-hand side."
+          },
+          {
+            "scene": "Approaching from Right",
+            "time_start": 55,
+            "time_end": 80,
+            "elements_involved": [
+              "right_arrow"
+            ],
+            "description": "The x-value approaches the same point from the right-hand side."
+          },
+          {
+            "scene": "Limit Exists",
+            "time_start": 80,
+            "time_end": 100,
+            "elements_involved": [
+              "approach_point"
+            ],
+            "description": "If both sides approach the same value, the limit exists."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "graph_curve",
+          "type": "path",
+          "path": "M100 350 Q300 150 400 300 T700 280",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "approach_point",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 6,
+          "fill": "#16a34a"
+        },
+        {
+          "id": "left_arrow",
+          "type": "arrow",
+          "x": 300,
+          "y": 300,
+          "points": [
+            0,
+            0,
+            80,
+            0
+          ],
+          "stroke": "#f59e0b",
+          "strokeWidth": 2
+        },
+        {
+          "id": "right_arrow",
+          "type": "arrow",
+          "x": 500,
+          "y": 300,
+          "points": [
+            0,
+            0,
+            -80,
+            0
+          ],
+          "stroke": "#f59e0b",
+          "strokeWidth": 2
+        }
+      ],
+      "animations": [
+        {
+          "target": "graph_curve",
+          "type": "draw",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "target": "left_arrow",
+          "type": "move",
+          "start": 30,
+          "duration": 15,
+          "toX": 360,
+          "toY": 300
+        },
+        {
+          "target": "right_arrow",
+          "type": "move",
+          "start": 55,
+          "duration": 15,
+          "toX": 440,
+          "toY": 300
+        },
+        {
+          "target": "approach_point",
+          "type": "pulse",
+          "start": 80,
+          "duration": 5
+        }
+      ],
+      "stages": [
+        {
+          "title": "Graph of Function",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Left Hand Limit",
+          "start": 30,
+          "end": 55
+        },
+        {
+          "title": "Right Hand Limit",
+          "start": 55,
+          "end": 80
+        },
+        {
+          "title": "Limit Exists",
+          "start": 80,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Differentiation as Slope of Tangent",
+        "category": "mathematics",
+        "description": "Differentiation measures the rate of change of a function and geometrically represents the slope of the tangent.",
+        "formula": "dy/dx = lim(h→0) [f(x+h) − f(x)] / h",
+        "duration": 95,
+        "elements": [
+          "curve",
+          "secant_line",
+          "tangent_line",
+          "point"
+        ],
+        "process_flow": [
+          {
+            "scene": "Curve Introduction",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "curve"
+            ],
+            "description": "A smooth curve represents a function."
+          },
+          {
+            "scene": "Secant Line",
+            "time_start": 30,
+            "time_end": 60,
+            "elements_involved": [
+              "secant_line"
+            ],
+            "description": "A secant line connects two nearby points on the curve."
+          },
+          {
+            "scene": "Tangent Formation",
+            "time_start": 60,
+            "time_end": 95,
+            "elements_involved": [
+              "tangent_line"
+            ],
+            "description": "As points merge, the secant becomes a tangent."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "curve",
+          "type": "path",
+          "path": "M100 400 Q300 150 500 300 T700 200",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "secant_line",
+          "type": "line",
+          "points": [
+            250,
+            280,
+            450,
+            260
+          ],
+          "stroke": "#f59e0b",
+          "strokeWidth": 2
+        },
+        {
+          "id": "tangent_line",
+          "type": "line",
+          "points": [
+            350,
+            300,
+            500,
+            250
+          ],
+          "stroke": "#16a34a",
+          "strokeWidth": 2
+        },
+        {
+          "id": "point",
+          "type": "circle",
+          "x": 400,
+          "y": 280,
+          "radius": 6,
+          "fill": "#dc2626"
+        }
+      ],
+      "animations": [
+        {
+          "target": "curve",
+          "type": "draw",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "target": "secant_line",
+          "type": "fade_in",
+          "start": 30,
+          "duration": 2
+        },
+        {
+          "target": "secant_line",
+          "type": "shorten",
+          "start": 45,
+          "duration": 10
+        },
+        {
+          "target": "tangent_line",
+          "type": "fade_in",
+          "start": 60,
+          "duration": 2
+        }
+      ],
+      "stages": [
+        {
+          "title": "Function Curve",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Secant Line",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "title": "Tangent Line",
+          "start": 60,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Integration as Area Under Curve",
+        "category": "mathematics",
+        "description": "Integration represents accumulated quantity and geometrically equals the area under a curve.",
+        "formula": "∫ f(x) dx",
+        "duration": 105,
+        "elements": [
+          "curve",
+          "rectangles",
+          "area_region"
+        ],
+        "process_flow": [
+          {
+            "scene": "Function Graph",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "curve"
+            ],
+            "description": "A curve represents a function."
+          },
+          {
+            "scene": "Approximation Using Rectangles",
+            "time_start": 30,
+            "time_end": 70,
+            "elements_involved": [
+              "rectangles"
+            ],
+            "description": "Area is approximated using rectangular strips."
+          },
+          {
+            "scene": "Exact Area",
+            "time_start": 70,
+            "time_end": 105,
+            "elements_involved": [
+              "area_region"
+            ],
+            "description": "As rectangles become thinner, exact area is obtained."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "curve",
+          "type": "path",
+          "path": "M100 350 Q300 150 500 300 T700 280",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "area_region",
+          "type": "polygon",
+          "points": [
+            100,
+            350,
+            200,
+            300,
+            300,
+            260,
+            400,
+            300,
+            500,
+            300,
+            500,
+            400,
+            100,
+            400
+          ],
+          "fill": "rgba(37,99,235,0.2)"
+        }
+      ],
+      "animations": [
+        {
+          "target": "curve",
+          "type": "draw",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "target": "area_region",
+          "type": "fade_in",
+          "start": 70,
+          "duration": 5
+        }
+      ],
+      "stages": [
+        {
+          "title": "Function Curve",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Approximation",
+          "start": 30,
+          "end": 70
+        },
+        {
+          "title": "Exact Integration",
+          "start": 70,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Inverse Trigonometric Functions",
+        "category": "mathematics",
+        "description": "Inverse trigonometric functions reverse trigonometric ratios within restricted domains.",
+        "formula": "y = sin⁻¹(x)",
+        "duration": 95,
+        "elements": [
+          "graph",
+          "restricted_curve"
+        ],
+        "process_flow": [
+          {
+            "scene": "Original Function",
+            "time_start": 0,
+            "time_end": 40,
+            "elements_involved": [
+              "graph"
+            ],
+            "description": "The sine function is periodic and non-invertible."
+          },
+          {
+            "scene": "Restriction",
+            "time_start": 40,
+            "time_end": 70,
+            "elements_involved": [
+              "restricted_curve"
+            ],
+            "description": "Restricting domain makes the function invertible."
+          },
+          {
+            "scene": "Inverse Graph",
+            "time_start": 70,
+            "time_end": 95,
+            "elements_involved": [
+              "restricted_curve"
+            ],
+            "description": "The inverse function is reflected across y=x."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "graph",
+          "type": "path",
+          "path": "M100 300 Q200 200 300 300 T500 300",
+          "stroke": "#94a3b8",
+          "strokeWidth": 2
+        },
+        {
+          "id": "restricted_curve",
+          "type": "path",
+          "path": "M200 300 Q300 200 400 300",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        }
+      ],
+      "animations": [
+        {
+          "target": "graph",
+          "type": "draw",
+          "start": 0,
+          "duration": 8
+        },
+        {
+          "target": "restricted_curve",
+          "type": "draw",
+          "start": 40,
+          "duration": 8
+        }
+      ],
+      "stages": [
+        {
+          "title": "Non-invertible Function",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "title": "Domain Restriction",
+          "start": 40,
+          "end": 70
+        },
+        {
+          "title": "Inverse Function",
+          "start": 70,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Dot Product of Vectors",
+        "category": "mathematics",
+        "description": "The dot product measures how much one vector points in the direction of another.",
+        "formula": "A · B = |A||B|cosθ",
+        "duration": 90,
+        "elements": [
+          "vector_a",
+          "vector_b",
+          "angle_arc"
+        ],
+        "process_flow": [
+          {
+            "scene": "Vectors Introduction",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "vector_a",
+              "vector_b"
+            ],
+            "description": "Two vectors originate from the same point."
+          },
+          {
+            "scene": "Angle Between Vectors",
+            "time_start": 30,
+            "time_end": 60,
+            "elements_involved": [
+              "angle_arc"
+            ],
+            "description": "Angle between vectors determines dot product."
+          },
+          {
+            "scene": "Projection Interpretation",
+            "time_start": 60,
+            "time_end": 90,
+            "elements_involved": [
+              "vector_a"
+            ],
+            "description": "Dot product equals projection magnitude."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "vector_a",
+          "type": "arrow",
+          "x": 400,
+          "y": 300,
+          "points": [
+            0,
+            0,
+            150,
+            -80
+          ],
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "vector_b",
+          "type": "arrow",
+          "x": 400,
+          "y": 300,
+          "points": [
+            0,
+            0,
+            120,
+            60
+          ],
+          "stroke": "#dc2626",
+          "strokeWidth": 3
+        },
+        {
+          "id": "angle_arc",
+          "type": "arc",
+          "x": 400,
+          "y": 300,
+          "radius": 60,
+          "startAngle": -0.5,
+          "endAngle": 0.5,
+          "stroke": "#f59e0b",
+          "strokeWidth": 2
+        }
+      ],
+      "animations": [
+        {
+          "target": "vector_a",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "vector_b",
+          "type": "fade_in",
+          "start": 1,
+          "duration": 1
+        },
+        {
+          "target": "angle_arc",
+          "type": "draw",
+          "start": 30,
+          "duration": 5
+        }
+      ],
+      "stages": [
+        {
+          "title": "Vectors",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Angle",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "title": "Projection",
+          "start": 60,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Cardiac Cycle of the Human Heart",
+        "category": "biology",
+        "description": "The cardiac cycle consists of rhythmic contraction and relaxation of the heart chambers to pump blood throughout the body.",
+        "formula": "One cardiac cycle ≈ 0.8 seconds",
+        "duration": 110,
+        "elements": [
+          "heart",
+          "atria",
+          "ventricles",
+          "valves",
+          "blood_flow"
+        ],
+        "process_flow": [
+          {
+            "scene": "Heart Structure",
+            "time_start": 0,
+            "time_end": 25,
+            "elements_involved": [
+              "heart",
+              "atria",
+              "ventricles"
+            ],
+            "description": "The human heart has four chambers: two atria and two ventricles."
+          },
+          {
+            "scene": "Atrial Systole",
+            "time_start": 25,
+            "time_end": 50,
+            "elements_involved": [
+              "atria",
+              "blood_flow"
+            ],
+            "description": "Atria contract and push blood into the ventricles."
+          },
+          {
+            "scene": "Ventricular Systole",
+            "time_start": 50,
+            "time_end": 80,
+            "elements_involved": [
+              "ventricles",
+              "valves",
+              "blood_flow"
+            ],
+            "description": "Ventricles contract, pumping blood to lungs and body."
+          },
+          {
+            "scene": "Diastole",
+            "time_start": 80,
+            "time_end": 110,
+            "elements_involved": [
+              "heart"
+            ],
+            "description": "All chambers relax and fill with blood."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "heart",
+          "type": "asset",
+          "asset": "heart",
+          "x": 400,
+          "y": 300,
+          "scale": 1.4
+        },
+        {
+          "id": "atria",
+          "type": "highlight",
+          "target": "upper_chambers",
+          "color": "#60a5fa"
+        },
+        {
+          "id": "ventricles",
+          "type": "highlight",
+          "target": "lower_chambers",
+          "color": "#ef4444"
+        }
+      ],
+      "animations": [
+        {
+          "target": "heart",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "atria",
+          "type": "pulse",
+          "start": 25,
+          "duration": 10
+        },
+        {
+          "target": "ventricles",
+          "type": "pulse",
+          "start": 50,
+          "duration": 15
+        },
+        {
+          "target": "heart",
+          "type": "pulse",
+          "start": 80,
+          "duration": 20
+        }
+      ],
+      "stages": [
+        {
+          "title": "Heart Structure",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "title": "Atrial Systole",
+          "start": 25,
+          "end": 50
+        },
+        {
+          "title": "Ventricular Systole",
+          "start": 50,
+          "end": 80
+        },
+        {
+          "title": "Diastole",
+          "start": 80,
+          "end": 110
+        }
+      ],
+      "narration": "The cardiac cycle represents one complete heartbeat. Blood first enters the atria, which contract to push blood into the ventricles. The ventricles then contract powerfully to pump blood to the lungs and the rest of the body. Finally, all chambers relax during diastole, allowing the heart to refill with blood."
+    },
+    {
+      "analysis": {
+        "title": "Double Circulation in Humans",
+        "category": "biology",
+        "description": "Double circulation ensures blood passes through the heart twice during one complete cycle for efficient oxygenation.",
+        "formula": "Pulmonary + Systemic Circulation",
+        "duration": 100,
+        "elements": [
+          "heart",
+          "lungs",
+          "body",
+          "oxygenated_blood",
+          "deoxygenated_blood"
+        ],
+        "process_flow": [
+          {
+            "scene": "Pulmonary Circulation",
+            "time_start": 0,
+            "time_end": 45,
+            "elements_involved": [
+              "heart",
+              "lungs",
+              "deoxygenated_blood"
+            ],
+            "description": "Deoxygenated blood flows from heart to lungs."
+          },
+          {
+            "scene": "Gas Exchange",
+            "time_start": 45,
+            "time_end": 65,
+            "elements_involved": [
+              "lungs",
+              "oxygenated_blood"
+            ],
+            "description": "Blood becomes oxygenated in the lungs."
+          },
+          {
+            "scene": "Systemic Circulation",
+            "time_start": 65,
+            "time_end": 100,
+            "elements_involved": [
+              "heart",
+              "body",
+              "oxygenated_blood"
+            ],
+            "description": "Oxygenated blood is pumped to the entire body."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "heart",
+          "type": "asset",
+          "asset": "heart",
+          "x": 400,
+          "y": 300,
+          "scale": 1.2
+        },
+        {
+          "id": "lungs",
+          "type": "asset",
+          "asset": "lungs",
+          "x": 600,
+          "y": 200,
+          "scale": 1.0
+        },
+        {
+          "id": "body",
+          "type": "asset",
+          "asset": "body",
+          "x": 200,
+          "y": 350,
+          "scale": 1.1
+        }
+      ],
+      "animations": [
+        {
+          "target": "heart",
+          "type": "pulse",
+          "start": 0,
+          "duration": 100
+        },
+        {
+          "target": "lungs",
+          "type": "fade_in",
+          "start": 10,
+          "duration": 2
+        },
+        {
+          "target": "body",
+          "type": "fade_in",
+          "start": 65,
+          "duration": 2
+        }
+      ],
+      "stages": [
+        {
+          "title": "Pulmonary Circuit",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "title": "Gas Exchange",
+          "start": 45,
+          "end": 65
+        },
+        {
+          "title": "Systemic Circuit",
+          "start": 65,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Urine Formation in Nephron",
+        "category": "biology",
+        "description": "The nephron filters blood and forms urine through filtration, reabsorption, and secretion.",
+        "formula": "Urine = Filtration − Reabsorption + Secretion",
+        "duration": 105,
+        "elements": [
+          "nephron",
+          "glomerulus",
+          "tubules",
+          "collecting_duct"
+        ],
+        "process_flow": [
+          {
+            "scene": "Filtration",
+            "time_start": 0,
+            "time_end": 35,
+            "elements_involved": [
+              "glomerulus"
+            ],
+            "description": "Blood is filtered under pressure in the glomerulus."
+          },
+          {
+            "scene": "Reabsorption",
+            "time_start": 35,
+            "time_end": 75,
+            "elements_involved": [
+              "tubules"
+            ],
+            "description": "Useful substances are reabsorbed into blood."
+          },
+          {
+            "scene": "Secretion",
+            "time_start": 75,
+            "time_end": 105,
+            "elements_involved": [
+              "collecting_duct"
+            ],
+            "description": "Waste substances are secreted into the tubule."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "nephron",
+          "type": "asset",
+          "asset": "nephron",
+          "x": 400,
+          "y": 300,
+          "scale": 1.1
+        }
+      ],
+      "animations": [
+        {
+          "target": "nephron",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 1
+        },
+        {
+          "target": "nephron",
+          "type": "flow",
+          "start": 10,
+          "duration": 90
+        }
+      ],
+      "stages": [
+        {
+          "title": "Filtration",
+          "start": 0,
+          "end": 35
+        },
+        {
+          "title": "Reabsorption",
+          "start": 35,
+          "end": 75
+        },
+        {
+          "title": "Secretion",
+          "start": 75,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Synaptic Transmission",
+        "category": "biology",
+        "description": "Synaptic transmission is the process by which nerve impulses are transmitted across synapses.",
+        "formula": "Electrical → Chemical → Electrical",
+        "duration": 95,
+        "elements": [
+          "neuron_pre",
+          "synapse",
+          "neurotransmitter",
+          "neuron_post"
+        ],
+        "process_flow": [
+          {
+            "scene": "Impulse Arrival",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "neuron_pre"
+            ],
+            "description": "Electrical impulse reaches presynaptic terminal."
+          },
+          {
+            "scene": "Neurotransmitter Release",
+            "time_start": 30,
+            "time_end": 65,
+            "elements_involved": [
+              "neurotransmitter"
+            ],
+            "description": "Chemical messengers cross the synaptic cleft."
+          },
+          {
+            "scene": "Impulse Generation",
+            "time_start": 65,
+            "time_end": 95,
+            "elements_involved": [
+              "neuron_post"
+            ],
+            "description": "New electrical impulse is generated."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "neuron_pre",
+          "type": "asset",
+          "asset": "neuron",
+          "x": 250,
+          "y": 300,
+          "scale": 0.9
+        },
+        {
+          "id": "neuron_post",
+          "type": "asset",
+          "asset": "neuron",
+          "x": 550,
+          "y": 300,
+          "scale": 0.9
+        }
+      ],
+      "animations": [
+        {
+          "target": "neuron_pre",
+          "type": "pulse",
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "target": "neuron_post",
+          "type": "pulse",
+          "start": 65,
+          "duration": 30
+        }
+      ],
+      "stages": [
+        {
+          "title": "Impulse Arrival",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Chemical Transmission",
+          "start": 30,
+          "end": 65
+        },
+        {
+          "title": "New Impulse",
+          "start": 65,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Mechanism of Breathing in Humans",
+        "category": "biology",
+        "description": "Breathing involves inspiration and expiration caused by changes in thoracic volume and pressure.",
+        "formula": "Pressure ∝ 1 / Volume",
+        "duration": 100,
+        "elements": [
+          "lungs",
+          "diaphragm",
+          "rib_cage",
+          "air_flow"
+        ],
+        "process_flow": [
+          {
+            "scene": "Inspiration",
+            "time_start": 0,
+            "time_end": 50,
+            "elements_involved": [
+              "diaphragm",
+              "rib_cage",
+              "lungs"
+            ],
+            "description": "Diaphragm contracts, ribs move up, thoracic volume increases."
+          },
+          {
+            "scene": "Expiration",
+            "time_start": 50,
+            "time_end": 100,
+            "elements_involved": [
+              "diaphragm",
+              "rib_cage",
+              "lungs"
+            ],
+            "description": "Diaphragm relaxes, ribs move down, thoracic volume decreases."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "lungs",
+          "type": "asset",
+          "asset": "lungs",
+          "x": 400,
+          "y": 280,
+          "scale": 1.2
+        },
+        {
+          "id": "diaphragm",
+          "type": "curve",
+          "path": "M300 420 Q400 450 500 420",
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        }
+      ],
+      "animations": [
+        {
+          "target": "lungs",
+          "type": "expand",
+          "start": 0,
+          "duration": 40
+        },
+        {
+          "target": "lungs",
+          "type": "contract",
+          "start": 50,
+          "duration": 40
+        }
+      ],
+      "stages": [
+        {
+          "title": "Inspiration",
+          "start": 0,
+          "end": 50
+        },
+        {
+          "title": "Expiration",
+          "start": 50,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Gas Exchange in Alveoli",
+        "category": "biology",
+        "description": "Gas exchange occurs in alveoli due to diffusion across thin alveolar membranes.",
+        "formula": "Diffusion ∝ concentration gradient",
+        "duration": 95,
+        "elements": [
+          "alveolus",
+          "capillary",
+          "oxygen",
+          "carbon_dioxide"
+        ],
+        "process_flow": [
+          {
+            "scene": "Alveolar Structure",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "alveolus",
+              "capillary"
+            ],
+            "description": "Alveoli provide large surface area and thin walls."
+          },
+          {
+            "scene": "Oxygen Diffusion",
+            "time_start": 30,
+            "time_end": 60,
+            "elements_involved": [
+              "oxygen"
+            ],
+            "description": "Oxygen diffuses into blood."
+          },
+          {
+            "scene": "Carbon Dioxide Diffusion",
+            "time_start": 60,
+            "time_end": 95,
+            "elements_involved": [
+              "carbon_dioxide"
+            ],
+            "description": "Carbon dioxide diffuses out into alveoli."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "alveolus",
+          "type": "circle",
+          "x": 350,
+          "y": 300,
+          "radius": 80,
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "capillary",
+          "type": "path",
+          "path": "M430 260 Q500 300 430 340",
+          "stroke": "#dc2626",
+          "strokeWidth": 3
+        }
+      ],
+      "animations": [
+        {
+          "target": "oxygen",
+          "type": "move",
+          "start": 30,
+          "duration": 20
+        },
+        {
+          "target": "carbon_dioxide",
+          "type": "move",
+          "start": 60,
+          "duration": 20
+        }
+      ],
+      "stages": [
+        {
+          "title": "Structure",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Oxygen Diffusion",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "title": "CO₂ Diffusion",
+          "start": 60,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "DNA Replication",
+        "category": "biology",
+        "description": "DNA replication is a semi-conservative process where each strand serves as a template.",
+        "formula": "Parent DNA → Two identical DNA molecules",
+        "duration": 110,
+        "elements": [
+          "dna_double_helix",
+          "replication_fork",
+          "nucleotides"
+        ],
+        "process_flow": [
+          {
+            "scene": "Unwinding",
+            "time_start": 0,
+            "time_end": 35,
+            "elements_involved": [
+              "dna_double_helix"
+            ],
+            "description": "DNA helicase unwinds the double helix."
+          },
+          {
+            "scene": "Base Pairing",
+            "time_start": 35,
+            "time_end": 75,
+            "elements_involved": [
+              "nucleotides"
+            ],
+            "description": "Free nucleotides pair with exposed bases."
+          },
+          {
+            "scene": "Completion",
+            "time_start": 75,
+            "time_end": 110,
+            "elements_involved": [
+              "dna_double_helix"
+            ],
+            "description": "Two identical DNA molecules are formed."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "dna_double_helix",
+          "type": "asset",
+          "asset": "dna",
+          "x": 400,
+          "y": 300,
+          "scale": 1.1
+        }
+      ],
+      "animations": [
+        {
+          "target": "dna_double_helix",
+          "type": "split",
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "target": "dna_double_helix",
+          "type": "rejoin",
+          "start": 75,
+          "duration": 25
+        }
+      ],
+      "stages": [
+        {
+          "title": "Unwinding",
+          "start": 0,
+          "end": 35
+        },
+        {
+          "title": "Base Pairing",
+          "start": 35,
+          "end": 75
+        },
+        {
+          "title": "Replication Complete",
+          "start": 75,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Protein Synthesis",
+        "category": "biology",
+        "description": "Protein synthesis occurs in two stages: transcription and translation.",
+        "formula": "DNA → RNA → Protein",
+        "duration": 120,
+        "elements": [
+          "dna",
+          "mrna",
+          "ribosome",
+          "amino_acids"
+        ],
+        "process_flow": [
+          {
+            "scene": "Transcription",
+            "time_start": 0,
+            "time_end": 50,
+            "elements_involved": [
+              "dna",
+              "mrna"
+            ],
+            "description": "mRNA is synthesized from DNA template."
+          },
+          {
+            "scene": "Translation",
+            "time_start": 50,
+            "time_end": 120,
+            "elements_involved": [
+              "ribosome",
+              "amino_acids"
+            ],
+            "description": "Amino acids assemble into a protein chain."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "dna",
+          "type": "asset",
+          "asset": "dna",
+          "x": 300,
+          "y": 250,
+          "scale": 0.9
+        },
+        {
+          "id": "ribosome",
+          "type": "asset",
+          "asset": "ribosome",
+          "x": 500,
+          "y": 350,
+          "scale": 1.0
+        }
+      ],
+      "animations": [
+        {
+          "target": "dna",
+          "type": "pulse",
+          "start": 0,
+          "duration": 50
+        },
+        {
+          "target": "ribosome",
+          "type": "assemble",
+          "start": 50,
+          "duration": 60
+        }
+      ],
+      "stages": [
+        {
+          "title": "Transcription",
+          "start": 0,
+          "end": 50
+        },
+        {
+          "title": "Translation",
+          "start": 50,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Mitosis and Cell Division",
+        "category": "biology",
+        "description": "Mitosis is the division of a somatic cell into two identical daughter cells.",
+        "formula": "One cell → Two identical cells",
+        "duration": 115,
+        "elements": [
+          "cell",
+          "chromosomes",
+          "spindle_fibers"
+        ],
+        "process_flow": [
+          {
+            "scene": "Prophase",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "chromosomes"
+            ],
+            "description": "Chromosomes condense and spindle forms."
+          },
+          {
+            "scene": "Metaphase",
+            "time_start": 30,
+            "time_end": 60,
+            "elements_involved": [
+              "chromosomes"
+            ],
+            "description": "Chromosomes align at equator."
+          },
+          {
+            "scene": "Anaphase",
+            "time_start": 60,
+            "time_end": 90,
+            "elements_involved": [
+              "chromosomes"
+            ],
+            "description": "Sister chromatids separate."
+          },
+          {
+            "scene": "Telophase",
+            "time_start": 90,
+            "time_end": 115,
+            "elements_involved": [
+              "cell"
+            ],
+            "description": "Two daughter cells form."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "cell",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 120,
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        }
+      ],
+      "animations": [
+        {
+          "target": "cell",
+          "type": "divide",
+          "start": 90,
+          "duration": 25
+        }
+      ],
+      "stages": [
+        {
+          "title": "Prophase",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Metaphase",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "title": "Anaphase",
+          "start": 60,
+          "end": 90
+        },
+        {
+          "title": "Telophase",
+          "start": 90,
+          "end": 115
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Food Chain and Energy Flow",
+        "category": "biology",
+        "description": "Energy flows unidirectionally from producers to consumers in an ecosystem.",
+        "formula": "Energy transfer ≈ 10%",
+        "duration": 95,
+        "elements": [
+          "sun",
+          "plant",
+          "herbivore",
+          "carnivore"
+        ],
+        "process_flow": [
+          {
+            "scene": "Producers",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "sun",
+              "plant"
+            ],
+            "description": "Plants convert solar energy to chemical energy."
+          },
+          {
+            "scene": "Primary Consumers",
+            "time_start": 30,
+            "time_end": 60,
+            "elements_involved": [
+              "herbivore"
+            ],
+            "description": "Herbivores consume plants."
+          },
+          {
+            "scene": "Secondary Consumers",
+            "time_start": 60,
+            "time_end": 95,
+            "elements_involved": [
+              "carnivore"
+            ],
+            "description": "Carnivores consume herbivores."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "sun",
+          "type": "asset",
+          "asset": "sun",
+          "x": 600,
+          "y": 100,
+          "scale": 0.8
+        },
+        {
+          "id": "plant",
+          "type": "asset",
+          "asset": "plant",
+          "x": 400,
+          "y": 300,
+          "scale": 0.9
+        }
+      ],
+      "animations": [
+        {
+          "target": "sun",
+          "type": "pulse",
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "target": "plant",
+          "type": "grow",
+          "start": 10,
+          "duration": 40
+        }
+      ],
+      "stages": [
+        {
+          "title": "Producers",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Herbivores",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "title": "Carnivores",
+          "start": 60,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Projectile Motion in Two Dimensions",
+        "category": "physics",
+        "description": "Projectile motion is the motion of an object under gravity with constant horizontal velocity and uniformly accelerated vertical motion.",
+        "formula": "Range = (u² sin2θ) / g",
+        "duration": 110,
+        "elements": [
+          "ground",
+          "projectile",
+          "trajectory",
+          "velocity_vector"
+        ],
+        "process_flow": [
+          {
+            "scene": "Launch",
+            "time_start": 0,
+            "time_end": 25,
+            "elements_involved": [
+              "projectile",
+              "velocity_vector"
+            ],
+            "description": "Projectile is launched at an angle with initial velocity."
+          },
+          {
+            "scene": "Parabolic Path",
+            "time_start": 25,
+            "time_end": 80,
+            "elements_involved": [
+              "trajectory"
+            ],
+            "description": "Projectile follows a parabolic trajectory due to gravity."
+          },
+          {
+            "scene": "Landing",
+            "time_start": 80,
+            "time_end": 110,
+            "elements_involved": [
+              "projectile"
+            ],
+            "description": "Projectile lands back on ground."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "line",
+          "points": [
+            0,
+            450,
+            800,
+            450
+          ],
+          "stroke": "#334155",
+          "strokeWidth": 3
+        },
+        {
+          "id": "projectile",
+          "type": "circle",
+          "x": 100,
+          "y": 450,
+          "radius": 8,
+          "fill": "#ef4444"
+        },
+        {
+          "id": "trajectory",
+          "type": "path",
+          "path": "M100 450 Q400 150 700 450",
+          "stroke": "#2563eb",
+          "strokeWidth": 2
+        }
+      ],
+      "animations": [
+        {
+          "target": "projectile",
+          "type": "physics",
+          "motion": "projectile",
+          "start": 0,
+          "duration": 80,
+          "params": {
+            "startX": 100,
+            "startY": 450,
+            "velocityX": 120,
+            "velocityY": -200,
+            "gravity": 60
+          }
+        }
+      ],
+      "stages": [
+        {
+          "title": "Launch",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "title": "Flight",
+          "start": 25,
+          "end": 80
+        },
+        {
+          "title": "Landing",
+          "start": 80,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Simple Harmonic Motion",
+        "category": "physics",
+        "description": "Simple harmonic motion occurs when restoring force is directly proportional to displacement.",
+        "formula": "F = −kx,  T = 2π√(m/k)",
+        "duration": 120,
+        "elements": [
+          "wall",
+          "spring",
+          "block",
+          "equilibrium"
+        ],
+        "process_flow": [
+          {
+            "scene": "Equilibrium",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "equilibrium"
+            ],
+            "description": "System is at equilibrium position."
+          },
+          {
+            "scene": "Oscillation",
+            "time_start": 30,
+            "time_end": 120,
+            "elements_involved": [
+              "spring",
+              "block"
+            ],
+            "description": "Block oscillates about mean position."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "wall",
+          "type": "rect",
+          "x": 50,
+          "y": 200,
+          "width": 20,
+          "height": 200,
+          "fill": "#475569"
+        },
+        {
+          "id": "spring",
+          "type": "line",
+          "points": [
+            70,
+            300,
+            300,
+            300
+          ],
+          "stroke": "#2563eb",
+          "strokeWidth": 3
+        },
+        {
+          "id": "block",
+          "type": "rect",
+          "x": 300,
+          "y": 270,
+          "width": 50,
+          "height": 60,
+          "fill": "#ef4444"
+        }
+      ],
+      "animations": [
+        {
+          "target": "block",
+          "type": "oscillate",
+          "start": 30,
+          "duration": 90,
+          "amplitude": 80,
+          "frequency": 0.5
+        }
+      ],
+      "stages": [
+        {
+          "title": "Equilibrium",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "SHM",
+          "start": 30,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Electric Field Around a Point Charge",
+        "category": "physics",
+        "description": "Electric field lines represent the direction and strength of electric field around a charge.",
+        "formula": "E = kq / r²",
+        "duration": 100,
+        "elements": [
+          "charge",
+          "field_lines"
+        ],
+        "process_flow": [
+          {
+            "scene": "Charge Introduction",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "charge"
+            ],
+            "description": "A positive point charge is placed in space."
+          },
+          {
+            "scene": "Field Visualization",
+            "time_start": 30,
+            "time_end": 100,
+            "elements_involved": [
+              "field_lines"
+            ],
+            "description": "Radial electric field lines emerge from the charge."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "charge",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 12,
+          "fill": "#ef4444",
+          "label": "+q"
+        }
+      ],
+      "animations": [
+        {
+          "target": "charge",
+          "type": "emit_lines",
+          "start": 30,
+          "duration": 70,
+          "count": 16
+        }
+      ],
+      "stages": [
+        {
+          "title": "Charge",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Electric Field",
+          "start": 30,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Magnetic Force on a Moving Charge",
+        "category": "physics",
+        "description": "A moving charge in a magnetic field experiences a force perpendicular to velocity and field.",
+        "formula": "F = qvB sinθ",
+        "duration": 95,
+        "elements": [
+          "magnetic_field",
+          "charge",
+          "velocity_vector"
+        ],
+        "process_flow": [
+          {
+            "scene": "Uniform Magnetic Field",
+            "time_start": 0,
+            "time_end": 30,
+            "elements_involved": [
+              "magnetic_field"
+            ],
+            "description": "Uniform magnetic field is established."
+          },
+          {
+            "scene": "Circular Motion",
+            "time_start": 30,
+            "time_end": 95,
+            "elements_involved": [
+              "charge"
+            ],
+            "description": "Charge moves in circular path."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "charge",
+          "type": "circle",
+          "x": 400,
+          "y": 200,
+          "radius": 6,
+          "fill": "#2563eb"
+        }
+      ],
+      "animations": [
+        {
+          "target": "charge",
+          "type": "physics",
+          "motion": "circular",
+          "start": 30,
+          "duration": 60,
+          "params": {
+            "centerX": 400,
+            "centerY": 300,
+            "radius": 100,
+            "speed": 0.6
+          }
+        }
+      ],
+      "stages": [
+        {
+          "title": "Magnetic Field",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "title": "Circular Motion",
+          "start": 30,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "LCR Circuit and Resonance",
+        "category": "physics",
+        "description": "In an LCR circuit, resonance occurs when inductive and capacitive reactances cancel.",
+        "formula": "ω₀ = 1 / √(LC)",
+        "duration": 120,
+        "elements": [
+          "resistor",
+          "inductor",
+          "capacitor",
+          "current_wave"
+        ],
+        "process_flow": [
+          {
+            "scene": "Circuit Setup",
+            "time_start": 0,
+            "time_end": 40,
+            "elements_involved": [
+              "resistor",
+              "inductor",
+              "capacitor"
+            ],
+            "description": "Components connected in series."
+          },
+          {
+            "scene": "Resonance",
+            "time_start": 40,
+            "time_end": 120,
+            "elements_involved": [
+              "current_wave"
+            ],
+            "description": "Current becomes maximum at resonance."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "resistor",
+          "type": "asset",
+          "asset": "resistor",
+          "x": 250,
+          "y": 300,
+          "scale": 0.6
+        },
+        {
+          "id": "inductor",
+          "type": "asset",
+          "asset": "inductor",
+          "x": 400,
+          "y": 300,
+          "scale": 0.6
+        },
+        {
+          "id": "capacitor",
+          "type": "asset",
+          "asset": "capacitor",
+          "x": 550,
+          "y": 300,
+          "scale": 0.6
+        }
+      ],
+      "animations": [
+        {
+          "target": "current_wave",
+          "type": "wave",
+          "start": 40,
+          "duration": 80,
+          "amplitude": 40
+        }
+      ],
+      "stages": [
+        {
+          "title": "Circuit",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "title": "Resonance",
+          "start": 40,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Young's Double Slit Experiment",
+        "category": "physics",
+        "description": "Interference of light produces alternating bright and dark fringes.",
+        "formula": "β = λD / d",
+        "duration": 130,
+        "elements": [
+          "source",
+          "slits",
+          "screen",
+          "fringes"
+        ],
+        "process_flow": [
+          {
+            "scene": "Wave Emission",
+            "time_start": 0,
+            "time_end": 40,
+            "elements_involved": [
+              "source",
+              "slits"
+            ],
+            "description": "Light waves pass through two slits."
+          },
+          {
+            "scene": "Interference Pattern",
+            "time_start": 40,
+            "time_end": 130,
+            "elements_involved": [
+              "screen",
+              "fringes"
+            ],
+            "description": "Constructive and destructive interference observed."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "source",
+          "type": "circle",
+          "x": 100,
+          "y": 300,
+          "radius": 8,
+          "fill": "#facc15"
+        },
+        {
+          "id": "screen",
+          "type": "rect",
+          "x": 700,
+          "y": 150,
+          "width": 10,
+          "height": 300,
+          "fill": "#475569"
+        }
+      ],
+      "animations": [
+        {
+          "target": "source",
+          "type": "emit_waves",
+          "start": 0,
+          "duration": 120
+        }
+      ],
+      "stages": [
+        {
+          "title": "Wave Emission",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "title": "Interference",
+          "start": 40,
+          "end": 130
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Photoelectric Effect",
+        "category": "physics",
+        "description": "Emission of electrons occurs when light of sufficient frequency strikes a metal surface.",
+        "formula": "E = hf − φ",
+        "duration": 110,
+        "elements": [
+          "metal_surface",
+          "photons",
+          "electrons"
+        ],
+        "process_flow": [
+          {
+            "scene": "Photon Incidence",
+            "time_start": 0,
+            "time_end": 50,
+            "elements_involved": [
+              "photons"
+            ],
+            "description": "High frequency photons strike metal."
+          },
+          {
+            "scene": "Electron Emission",
+            "time_start": 50,
+            "time_end": 110,
+            "elements_involved": [
+              "electrons"
+            ],
+            "description": "Electrons are emitted instantly."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "metal_surface",
+          "type": "rect",
+          "x": 400,
+          "y": 350,
+          "width": 300,
+          "height": 40,
+          "fill": "#64748b"
+        }
+      ],
+      "animations": [
+        {
+          "target": "photons",
+          "type": "move",
+          "start": 0,
+          "duration": 50
+        },
+        {
+          "target": "electrons",
+          "type": "emit",
+          "start": 50,
+          "duration": 60
+        }
+      ],
+      "stages": [
+        {
+          "title": "Photon Impact",
+          "start": 0,
+          "end": 50
+        },
+        {
+          "title": "Electron Emission",
+          "start": 50,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "analysis": {
+        "title": "Refraction & Dispersion through a Prism",
+        "category": "physics (optics)",
+        "description": "Visualizing Snell's Law and dispersion, showing how different wavelengths of light bend at different angles to create a spectrum.",
+        "formula": "n₁sin(θ₁) = n₂sin(θ₂) | n(red) < n(violet)",
+        "duration": 100,
+        "elements": [
+          "light_source",
+          "white_beam",
+          "glass_prism",
+          "normal_line",
+          "refracted_beams",
+          "spectrum_screen"
+        ],
+        "process_flow": [
+          {
+            "scene": "The Incident Ray",
+            "time_start": 0,
+            "time_end": 20,
+            "description": "A beam of white light travels through air and strikes the glass surface."
+          },
+          {
+            "scene": "Interface 1: Refraction",
+            "time_start": 20,
+            "time_end": 45,
+            "description": "Light slows down entering glass, bending TOWARD the normal."
+          },
+          {
+            "scene": "Dispersion (Inside Prism)",
+            "time_start": 45,
+            "time_end": 75,
+            "description": "The white beam splits. Violet light bends sharper than red."
+          },
+          {
+            "scene": "Interface 2: Exit & Spectrum",
+            "time_start": 75,
+            "time_end": 100,
+            "description": "Light exits, widening the rainbow onto the screen."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "prism",
+          "type": "polygon",
+          "points": [
+            300,
+            400,
+            450,
+            150,
+            600,
+            400
+          ],
+          "fill": "rgba(200, 230, 255, 0.3)",
+          "stroke": "#ffffff",
+          "strokeWidth": 2
+        },
+        {
+          "id": "screen",
+          "type": "rect",
+          "x": 750,
+          "y": 200,
+          "width": 10,
+          "height": 400,
+          "fill": "#ffffff"
+        }
+      ],
+      "animations": [
+        {
+          "target": "prism",
+          "type": "fade_in",
+          "start": 0,
+          "duration": 3
+        }
+      ],
+      "stages": [
+        {
+          "title": "Refraction",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "title": "Dispersion",
+          "start": 45,
+          "end": 100
+        }
+      ],
+      "narration": "White light splits into a spectrum through the prism due to wavelength-dependent refraction."
+    },
+    {
+      "analysis": {
+        "title": "Rolling Motion: Superposition Principle",
+        "category": "mechanics (rotational)",
+        "description": "Rolling is the sum of translation and rotation. Top moves at 2v, contact point at 0v.",
+        "formula": "v_p = v_cm + (r × ω) | v_contact = 0",
+        "duration": 110,
+        "elements": [
+          "wheel",
+          "ground",
+          "vectors"
+        ],
+        "process_flow": [
+          {
+            "scene": "Pure Translation",
+            "time_start": 0,
+            "time_end": 25,
+            "description": "All points move forward with velocity v."
+          },
+          {
+            "scene": "Pure Rotation",
+            "time_start": 25,
+            "time_end": 50,
+            "description": "Top moves right, bottom moves left."
+          },
+          {
+            "scene": "Superposition (Rolling)",
+            "time_start": 50,
+            "time_end": 80,
+            "description": "Combined motion shows contact point at rest."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "wheel",
+          "type": "circle",
+          "x": 400,
+          "y": 400,
+          "radius": 100,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 4
+        },
+        {
+          "id": "ground",
+          "type": "line",
+          "points": [
+            0,
+            500,
+            800,
+            500
+          ],
+          "stroke": "#ffffff",
+          "strokeWidth": 2
+        }
+      ],
+      "animations": [
+        {
+          "target": "wheel",
+          "type": "move",
+          "start": 0,
+          "duration": 25,
+          "toX": 700
+        }
+      ],
+      "stages": [
+        {
+          "title": "Translation",
+          "start": 0,
+          "end": 25
+        },
+        {
+          "title": "Rotation",
+          "start": 25,
+          "end": 50
+        },
+        {
+          "title": "Rolling",
+          "start": 50,
+          "end": 110
+        }
+      ],
+      "narration": "Rolling combines translation and rotation, resulting in zero velocity at the contact point."
+    },
+    {
+      "analysis": {
+        "title": "Photoelectric Effect Experiment",
+        "category": "physics (quantum)",
+        "description": "Emission of electrons when light of sufficient frequency strikes metal.",
+        "formula": "K_max = hν - Φ",
+        "duration": 110,
+        "elements": [
+          "metal_plate",
+          "light_source",
+          "electrons"
+        ],
+        "process_flow": [
+          {
+            "scene": "Red Light (Low Frequency)",
+            "time_start": 0,
+            "time_end": 30,
+            "description": "No electrons emitted."
+          },
+          {
+            "scene": "Blue Light (High Frequency)",
+            "time_start": 30,
+            "time_end": 60,
+            "description": "Electrons ejected immediately."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "plate",
+          "type": "rect",
+          "x": 400,
+          "y": 350,
+          "width": 300,
+          "height": 40,
+          "fill": "#64748b"
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Threshold",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "narration": "Only high frequency light ejects electrons, demonstrating quantum nature."
+    },
+    {
+      "analysis": {
+        "title": "The Carnot Cycle",
+        "category": "thermodynamics",
+        "description": "The most efficient theoretical heat engine cycle.",
+        "formula": "η = 1 - (Tc / Th)",
+        "duration": 100,
+        "elements": [
+          "cylinder",
+          "piston",
+          "pv_graph"
+        ],
+        "process_flow": [
+          {
+            "scene": "Isothermal Expansion",
+            "time_start": 0,
+            "time_end": 25,
+            "description": "Heat absorbed from hot source."
+          },
+          {
+            "scene": "Adiabatic Expansion",
+            "time_start": 25,
+            "time_end": 50,
+            "description": "Gas expands without heat exchange."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "cylinder",
+          "type": "rect",
+          "x": 150,
+          "y": 300,
+          "width": 100,
+          "height": 200
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Isothermal Exp",
+          "start": 0,
+          "end": 25
+        }
+      ],
+      "narration": "The Carnot cycle represents maximum theoretical efficiency."
+    },
+    {
+      "analysis": {
+        "title": "Gauss's Law: Electric Flux",
+        "category": "physics (electrostatics)",
+        "description": "Electric flux through a closed surface equals enclosed charge divided by ε₀.",
+        "formula": "Φ = ∮ E · dA = Q_enclosed / ε₀",
+        "duration": 90,
+        "elements": [
+          "charge",
+          "gaussian_sphere",
+          "field_lines"
+        ],
+        "process_flow": [
+          {
+            "scene": "Charge and Field",
+            "time_start": 0,
+            "time_end": 20,
+            "description": "Point charge radiates field lines."
+          },
+          {
+            "scene": "Gaussian Surface",
+            "time_start": 20,
+            "time_end": 65,
+            "description": "Flux independent of radius."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "charge",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 15,
+          "fill": "#ef4444"
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Flux",
+          "start": 0,
+          "end": 90
+        }
+      ],
+      "narration": "Gauss's Law relates electric flux to enclosed charge."
+    },
+    {
+      "analysis": {
+        "title": "Motion in Magnetic Field (Lorentz Force)",
+        "category": "physics (magnetism)",
+        "description": "Charged particle moves in circular path when v ⊥ B.",
+        "formula": "F = q(v × B) | r = mv/qB",
+        "duration": 85,
+        "elements": [
+          "particle",
+          "magnetic_field",
+          "force_vector"
+        ],
+        "process_flow": [
+          {
+            "scene": "Circular Motion",
+            "time_start": 0,
+            "time_end": 85,
+            "description": "Perpendicular force causes circular path."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "particle",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 8,
+          "fill": "#facc15"
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Lorentz Force",
+          "start": 0,
+          "end": 85
+        }
+      ],
+      "narration": "Magnetic force on moving charge creates circular motion."
+    },
+    {
+      "analysis": {
+        "title": "Ionic Bonding: Formation of NaCl",
+        "category": "chemistry (bonding)",
+        "description": "Electron transfer from Na to Cl creates ionic bond.",
+        "formula": "Na([Ne]3s¹) + Cl([Ne]3s²3p⁵) → Na⁺ + Cl⁻",
+        "duration": 90,
+        "elements": [
+          "atom_na",
+          "atom_cl",
+          "electron"
+        ],
+        "process_flow": [
+          {
+            "scene": "Electron Transfer",
+            "time_start": 0,
+            "time_end": 40,
+            "description": "Electron jumps from Na to Cl."
+          },
+          {
+            "scene": "Lattice Formation",
+            "time_start": 40,
+            "time_end": 90,
+            "description": "Ions form crystal lattice."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "na",
+          "type": "circle",
+          "x": 250,
+          "y": 300,
+          "radius": 40,
+          "fill": "#cbd5e1"
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Ionization",
+          "start": 0,
+          "end": 90
+        }
+      ],
+      "narration": "Ionic bonding involves complete electron transfer and electrostatic attraction."
+    },
+    {
+      "analysis": {
+        "title": "Covalent Bonding: sp³ Hybridization",
+        "category": "chemistry (bonding)",
+        "description": "Carbon's orbitals remix to form tetrahedral methane.",
+        "formula": "C(2s²2p²) → C*(sp³)₄",
+        "duration": 100,
+        "elements": [
+          "carbon_core",
+          "orbitals",
+          "hydrogen_atoms"
+        ],
+        "process_flow": [
+          {
+            "scene": "Hybridization",
+            "time_start": 0,
+            "time_end": 60,
+            "description": "s and p orbitals merge into sp³."
+          },
+          {
+            "scene": "Bonding",
+            "time_start": 60,
+            "time_end": 100,
+            "description": "Tetrahedral methane forms."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "carbon",
+          "type": "circle",
+          "x": 400,
+          "y": 300,
+          "radius": 10,
+          "fill": "#000"
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Hybridization",
+          "start": 0,
+          "end": 100
+        }
+      ],
+      "narration": "sp³ hybridization creates four equivalent tetrahedral bonds."
+    },
+    {
+      "analysis": {
+        "title": "Electrochemistry: The Daniel Cell",
+        "category": "chemistry (redox)",
+        "description": "Chemical energy converts to electrical energy via redox reactions.",
+        "formula": "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)",
+        "duration": 110,
+        "elements": [
+          "beaker_zn",
+          "beaker_cu",
+          "electrodes"
+        ],
+        "process_flow": [
+          {
+            "scene": "Oxidation (Anode)",
+            "time_start": 0,
+            "time_end": 45,
+            "description": "Zn loses electrons."
+          },
+          {
+            "scene": "Reduction (Cathode)",
+            "time_start": 45,
+            "time_end": 110,
+            "description": "Cu²⁺ gains electrons."
+          }
+        ]
+      },
+      "objects": [
+        {
+          "id": "beaker_left",
+          "type": "rect",
+          "x": 200,
+          "y": 400,
+          "width": 100,
+          "height": 150
+        }
+      ],
+      "animations": [],
+      "stages": [
+        {
+          "title": "Redox",
+          "start": 0,
+          "end": 110
+        }
+      ],
+      "narration": "Daniel cell converts chemical energy to electricity through redox."
+    }
+  ]
+}
