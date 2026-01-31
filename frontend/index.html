@@ -471,6 +471,183 @@
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
         }
 
+        /* Related Topics Buttons */
+        .related-topic-btn {
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: 500;
+            font-family: inherit;
+        }
+        .related-topic-btn:hover {
+            background: white;
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        /* Feedback Modal */
+        .feedback-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(4px);
+        }
+        .feedback-modal.show { display: flex; }
+
+        .feedback-content {
+            background: var(--bg-panel);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .feedback-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .star-btn {
+            font-size: 2.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #cbd5e1;
+        }
+
+        .star-btn:hover, .star-btn.active {
+            color: #fbbf24;
+            transform: scale(1.2);
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .feedback-textarea:focus {
+            outline: none;
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .feedback-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-feedback {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-feedback-primary {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: white;
+        }
+
+        .btn-feedback-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-feedback-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-feedback-secondary:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .feedback-button-fixed {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-green));
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .feedback-button-fixed:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.5);
+        }
+
         /* Responsive */
         @media (max-width: 1200px) {
             .workspace { flex-direction: column; overflow-y: auto; }
@@ -486,7 +663,7 @@
         <div class="app-brand">
             <div class="app-logo">T</div>
             <div>
-                <div class="app-title">Tesseract</div>
+                <div class="app-title"><a href="/frontend/homepage.html" style="color: inherit; text-decoration: none;">Tesseract</a></div>
                 <!-- <div class="app-subtitle">Modern Learning Studio</div> -->
             </div>
         </div>
@@ -519,6 +696,19 @@
             <button id="generateBtn">
                 <span>✨ Generate Visualization</span>
             </button>
+
+            <!-- Related Topics Section -->
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+                <div class="card-header" style="margin-bottom: 12px;">📚 Related Topics</div>
+                <div id="relatedTopics" style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="related-topic-btn" data-topic="Gravity and Motion">🌍 Gravity & Motion</button>
+                    <button class="related-topic-btn" data-topic="Photosynthesis">🌿 Photosynthesis</button>
+                    <button class="related-topic-btn" data-topic="Water Cycle">💧 Water Cycle</button>
+                </div>
+                <div id="relatedTopicsLoading" style="display: none; font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 8px;">
+                    Finding related topics...
+                </div>
+            </div>
 
             <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
                 <div class="card-header" style="margin-bottom: 12px;">Tips</div>
@@ -612,6 +802,35 @@
     </div>
 
     <div class="tooltip" id="tooltip"></div>
+
+    <!-- Feedback Modal -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-content">
+            <div class="feedback-header">💡 How was this visualization?</div>
+            <div class="feedback-subtitle">Your feedback helps improve our AI model</div>
+            
+            <div class="rating-stars" id="ratingStars">
+                <button class="star-btn" data-rating="1">⭐</button>
+                <button class="star-btn" data-rating="2">⭐</button>
+                <button class="star-btn" data-rating="3">⭐</button>
+                <button class="star-btn" data-rating="4">⭐</button>
+                <button class="star-btn" data-rating="5">⭐</button>
+            </div>
+
+            <textarea 
+                class="feedback-textarea" 
+                id="feedbackText" 
+                placeholder="Tell us what you think... (optional)"></textarea>
+
+            <div class="feedback-actions">
+                <button class="btn-feedback btn-feedback-secondary" id="feedbackCancel">Cancel</button>
+                <button class="btn-feedback btn-feedback-primary" id="feedbackSubmit">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Feedback Button -->
+    <button class="feedback-button-fixed" id="feedbackButton" title="Give Feedback">💬</button>
 
 <script>
 // ==========================================
@@ -1493,6 +1712,10 @@ async function generate() {
         const data = await response.json();
         console.log('📥 Received:', data);
         
+        // Store for feedback system
+        currentPrompt = prompt;
+        currentAnimationData = data;
+        
         const emptyState = document.getElementById('emptyState');
         if (emptyState) emptyState.style.display = 'none';
         
@@ -1657,8 +1880,272 @@ window.addEventListener('resize', () => {
     }
 });
 
+// ==========================================
+// RELATED TOPICS FUNCTIONALITY
+// ==========================================
+let relatedTopicsTimeout;
+
+// Function to fetch and update related topics
+async function updateRelatedTopics(topic) {
+    const container = document.getElementById('relatedTopics');
+    const loading = document.getElementById('relatedTopicsLoading');
+    
+    if (!topic || topic.trim().length < 3) {
+        // Show default topics
+        container.innerHTML = `
+            <button class="related-topic-btn" data-topic="Gravity and Motion">🌍 Gravity & Motion</button>
+            <button class="related-topic-btn" data-topic="Photosynthesis">🌿 Photosynthesis</button>
+            <button class="related-topic-btn" data-topic="Water Cycle">💧 Water Cycle</button>
+        `;
+        attachRelatedTopicListeners();
+        return;
+    }
+    
+    try {
+        loading.style.display = 'block';
+        container.style.opacity = '0.5';
+        
+        const response = await fetch('/api/related-topics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ topic: topic.trim() })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            const topics = data.topics || [];
+            
+            // Icon mapping based on keywords
+            const getIcon = (topic) => {
+                const lower = topic.toLowerCase();
+                if (lower.includes('gravity') || lower.includes('motion') || lower.includes('force')) return '🌍';
+                if (lower.includes('cell') || lower.includes('bio') || lower.includes('dna')) return '🧬';
+                if (lower.includes('photo') || lower.includes('plant')) return '🌿';
+                if (lower.includes('water') || lower.includes('ocean')) return '💧';
+                if (lower.includes('energy') || lower.includes('power')) return '⚡';
+                if (lower.includes('atom') || lower.includes('quantum') || lower.includes('particle')) return '⚛️';
+                if (lower.includes('wave') || lower.includes('light') || lower.includes('sound')) return '〰️';
+                if (lower.includes('chemical') || lower.includes('reaction')) return '⚗️';
+                return '📚';
+            };
+            
+            container.innerHTML = topics.map(t => 
+                `<button class="related-topic-btn" data-topic="${t}">${getIcon(t)} ${t}</button>`
+            ).join('');
+            
+            attachRelatedTopicListeners();
+        }
+    } catch (error) {
+        console.error('Failed to fetch related topics:', error);
+    } finally {
+        loading.style.display = 'none';
+        container.style.opacity = '1';
+    }
+}
+
+// Attach click listeners to related topic buttons
+function attachRelatedTopicListeners() {
+    document.querySelectorAll('.related-topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const topic = btn.getAttribute('data-topic');
+            document.getElementById('promptInput').value = topic;
+            
+            // Visual feedback
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = '';
+            }, 150);
+            
+            // Update related topics for this new input
+            updateRelatedTopics(topic);
+        });
+    });
+}
+
+// Initial setup
+attachRelatedTopicListeners();
+
+// Listen to input changes with debounce
+document.getElementById('promptInput').addEventListener('input', (e) => {
+    const topic = e.target.value;
+    
+    clearTimeout(relatedTopicsTimeout);
+    
+    if (topic.trim().length >= 3) {
+        relatedTopicsTimeout = setTimeout(() => {
+            updateRelatedTopics(topic);
+        }, 1000); // Wait 1 second after user stops typing
+    }
+});
+
+// ==========================================
+// FEEDBACK SYSTEM
+// ==========================================
+const feedbackModal = document.getElementById('feedbackModal');
+const feedbackButton = document.getElementById('feedbackButton');
+const feedbackCancel = document.getElementById('feedbackCancel');
+const feedbackSubmit = document.getElementById('feedbackSubmit');
+const ratingStars = document.querySelectorAll('.star-btn');
+const feedbackText = document.getElementById('feedbackText');
+
+let selectedRating = 0;
+let currentPrompt = '';
+let currentAnimationData = null;
+
+// Open feedback modal
+feedbackButton.addEventListener('click', () => {
+    feedbackModal.classList.add('show');
+});
+
+// Close feedback modal
+feedbackCancel.addEventListener('click', () => {
+    feedbackModal.classList.remove('show');
+    resetFeedbackForm();
+});
+
+// Click outside to close
+feedbackModal.addEventListener('click', (e) => {
+    if (e.target === feedbackModal) {
+        feedbackModal.classList.remove('show');
+        resetFeedbackForm();
+    }
+});
+
+// Rating stars
+ratingStars.forEach(star => {
+    star.addEventListener('click', () => {
+        selectedRating = parseInt(star.getAttribute('data-rating'));
+        updateStars();
+    });
+    
+    star.addEventListener('mouseenter', () => {
+        const rating = parseInt(star.getAttribute('data-rating'));
+        highlightStars(rating);
+    });
+});
+
+document.getElementById('ratingStars').addEventListener('mouseleave', () => {
+    updateStars();
+});
+
+function highlightStars(rating) {
+    ratingStars.forEach((star, index) => {
+        if (index < rating) {
+            star.style.color = '#fbbf24';
+            star.style.transform = 'scale(1.2)';
+        } else {
+            star.style.color = '#cbd5e1';
+            star.style.transform = 'scale(1)';
+        }
+    });
+}
+
+function updateStars() {
+    ratingStars.forEach((star, index) => {
+        if (index < selectedRating) {
+            star.classList.add('active');
+        } else {
+            star.classList.remove('active');
+        }
+    });
+}
+
+function resetFeedbackForm() {
+    selectedRating = 0;
+    feedbackText.value = '';
+    updateStars();
+}
+
+// Submit feedback
+feedbackSubmit.addEventListener('click', async () => {
+    if (selectedRating === 0) {
+        alert('Please select a rating');
+        return;
+    }
+
+    const feedbackData = {
+        rating: selectedRating,
+        comment: feedbackText.value.trim(),
+        prompt: currentPrompt,
+        timestamp: new Date().toISOString(),
+        animation_data: currentAnimationData ? {
+            title: currentAnimationData.title,
+            category: currentAnimationData.category,
+            num_objects: currentAnimationData.objects?.length || 0,
+            num_stages: currentAnimationData.stages?.length || 0
+        } : null
+    };
+
+    try {
+        feedbackSubmit.textContent = 'Submitting...';
+        feedbackSubmit.disabled = true;
+
+        const response = await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(feedbackData)
+        });
+
+        if (response.ok) {
+            // Success feedback
+            feedbackModal.classList.remove('show');
+            resetFeedbackForm();
+            
+            // Show thank you message
+            const thankYou = document.createElement('div');
+            thankYou.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #22c55e, #16a34a);
+                color: white;
+                padding: 24px 40px;
+                border-radius: 12px;
+                font-weight: 600;
+                font-size: 1.1rem;
+                z-index: 10001;
+                box-shadow: 0 10px 40px rgba(34, 197, 94, 0.4);
+                animation: fadeIn 0.3s ease-out;
+            `;
+            thankYou.textContent = '✓ Thank you for your feedback!';
+            document.body.appendChild(thankYou);
+            
+            setTimeout(() => {
+                thankYou.style.opacity = '0';
+                thankYou.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                thankYou.style.transition = 'all 0.3s';
+                setTimeout(() => thankYou.remove(), 300);
+            }, 2000);
+        } else {
+            alert('Failed to submit feedback. Please try again.');
+        }
+    } catch (error) {
+        console.error('Feedback submission error:', error);
+        alert('Error submitting feedback. Please try again.');
+    } finally {
+        feedbackSubmit.textContent = 'Submit Feedback';
+        feedbackSubmit.disabled = false;
+    }
+});
+
+// Auto-prompt for feedback after animation completes
+let feedbackPrompted = false;
+setInterval(() => {
+    if (engine && engine.data && !engine.playing && engine.time >= engine.duration - 1 && !feedbackPrompted) {
+        feedbackPrompted = true;
+        setTimeout(() => {
+            feedbackModal.classList.add('show');
+        }, 2000);
+    }
+    if (engine && engine.playing) {
+        feedbackPrompted = false;
+    }
+}, 1000);
+
 console.log('🚀 Tesseract V6 Enhanced - PixiJS Engine Ready');
 console.log('⌨️ Shortcuts: Space=Play/Pause, R=Reset, ←/→=Frame, 1-5=Speed');
+console.log('💬 Feedback System Active');
 </script>
 </body>
 </html>

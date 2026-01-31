@@ -46,6 +46,16 @@ llm = ChatGroq(
 class PromptRequest(BaseModel):
     prompt: str
 
+class RelatedTopicsRequest(BaseModel):
+    topic: str
+
+class FeedbackRequest(BaseModel):
+    rating: int
+    comment: str = ""
+    prompt: str = ""
+    timestamp: str
+    animation_data: dict = None
+
 # ==========================================
 # LANGGRAPH STATE
 # ==========================================
@@ -892,6 +902,72 @@ viz_workflow = build_workflow()
 # API ENDPOINTS
 # ==========================================
 
+@app.post("/api/related-topics")
+async def get_related_topics(request: RelatedTopicsRequest):
+    """Generate 3 related topics based on user's input"""
+    if not request.topic.strip():
+        # Return default topics if no input
+        return {
+            "topics": [
+                "Gravity and Motion",
+                "Photosynthesis",
+                "Water Cycle"
+            ]
+        }
+    
+    try:
+        prompt = f"""Given the topic: "{request.topic}"
+
+Suggest 3 related educational topics that would be interesting to learn about next. 
+These should be:
+- Closely related to the given topic
+- Progressively more advanced or connected concepts
+- Suitable for visual animation
+
+Respond with ONLY a JSON array of 3 topic names (no explanation, no markdown):
+["Topic 1", "Topic 2", "Topic 3"]
+
+Examples:
+- If topic is "Gravity": ["Newton's Laws", "Orbital Mechanics", "Gravitational Waves"]
+- If topic is "Cell": ["Mitosis", "Cell Membrane Transport", "Cellular Respiration"]
+- If topic is "Photosynthesis": ["Cellular Respiration", "Carbon Cycle", "Chloroplast Structure"]"""
+
+        response = llm.invoke([
+            SystemMessage(content="You suggest related educational topics. Respond with valid JSON array only."),
+            HumanMessage(content=prompt)
+        ])
+        
+        content = response.content.strip()
+        # Remove markdown code blocks if present
+        content = content.replace('```json', '').replace('```', '').strip()
+        
+        topics = json.loads(content)
+        
+        # Ensure we have exactly 3 topics
+        if not isinstance(topics, list):
+            topics = ["Newton's Laws", "Energy Transfer", "Wave Motion"]
+        
+        topics = topics[:3]  # Limit to 3
+        
+        # Fill with defaults if needed
+        while len(topics) < 3:
+            topics.append("Physics Concepts")
+        
+        logger.info(f"✅ Related topics for '{request.topic}': {topics}")
+        
+        return {"topics": topics}
+        
+    except Exception as e:
+        logger.error(f"❌ Failed to generate related topics: {e}")
+        # Return safe defaults
+        return {
+            "topics": [
+                "Newton's Laws",
+                "Energy Transfer", 
+                "Wave Motion"
+            ]
+        }
+
 @app.post("/api/generate")
 async def generate(request: PromptRequest):
     """Generate visualization via LangGraph"""
@@ -922,8 +998,117 @@ async def generate(request: PromptRequest):
         logger.error(f"❌ Failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.post("/api/feedback")
+async def save_feedback(feedback: FeedbackRequest):
+    """
+    Save user feedback for reinforcement learning
+    This data can be used to fine-tune the model later
+    """
+    try:
+        # Create feedback directory if it doesn't exist
+        feedback_dir = "feedback_data"
+        os.makedirs(feedback_dir, exist_ok=True)
+        
+        # Load existing feedback or create new list
+        feedback_file = os.path.join(feedback_dir, "user_feedback.json")
+        feedback_list = []
+        
+        if os.path.exists(feedback_file):
+            try:
+                with open(feedback_file, 'r', encoding='utf-8') as f:
+                    feedback_list = json.load(f)
+            except Exception as e:
+                logger.warning(f"Could not load existing feedback: {e}")
+                feedback_list = []
+        
+        # Add new feedback
+        feedback_entry = {
+            "rating": feedback.rating,
+            "comment": feedback.comment,
+            "prompt": feedback.prompt,
+            "timestamp": feedback.timestamp,
+            "animation_data": feedback.animation_data
+        }
+        feedback_list.append(feedback_entry)
+        
+        # Save updated feedback
+        with open(feedback_file, 'w', encoding='utf-8') as f:
+            json.dump(feedback_list, f, indent=2, ensure_ascii=False)
+        
+        logger.info(f"✅ Feedback saved: Rating {feedback.rating}/5 for '{feedback.prompt}'")
+        
+        # Also save to a training-ready format
+        training_file = os.path.join(feedback_dir, "training_feedback.jsonl")
+        with open(training_file, 'a', encoding='utf-8') as f:
+            training_entry = {
+                "prompt": feedback.prompt,
+                "rating": feedback.rating,
+                "quality_score": feedback.rating / 5.0,  # Normalized score
+                "comment": feedback.comment,
+                "timestamp": feedback.timestamp
+            }
+            f.write(json.dumps(training_entry, ensure_ascii=False) + '\n')
+        
+        return {
+            "status": "success",
+            "message": "Feedback saved successfully",
+            "total_feedback": len(feedback_list)
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ Failed to save feedback: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/feedback/stats")
+async def get_feedback_stats():
+    """
+    Get statistics about collected feedback
+    """
+    try:
+        feedback_file = "feedback_data/user_feedback.json"
+        
+        if not os.path.exists(feedback_file):
+            return {
+                "total_feedback": 0,
+                "average_rating": 0,
+                "rating_distribution": {}
+            }
+        
+        with open(feedback_file, 'r', encoding='utf-8') as f:
+            feedback_list = json.load(f)
+        
+        if not feedback_list:
+            return {
+                "total_feedback": 0,
+                "average_rating": 0,
+                "rating_distribution": {}
+            }
+        
+        # Calculate statistics
+        total = len(feedback_list)
+        ratings = [f['rating'] for f in feedback_list]
+        avg_rating = sum(ratings) / total
+        
+        rating_dist = {}
+        for i in range(1, 6):
+            rating_dist[str(i)] = ratings.count(i)
+        
+        return {
+            "total_feedback": total,
+            "average_rating": round(avg_rating, 2),
+            "rating_distribution": rating_dist
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ Failed to get feedback stats: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @app.get("/")
 async def root():
+    return FileResponse("frontend/homepage.html")
+
+@app.get("/app")
+async def app_page():
     return FileResponse("frontend/index.html")
 
 # Mount static files (works differently in Vercel)
