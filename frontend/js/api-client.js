@@ -1,10 +1,13 @@
 /**
  * API Client for Tesseract Backend
- * Handles all communication with LOCAL Groq-powered FastAPI server
+ * Handles all communication with Groq-powered FastAPI server
  * NOW with proper timeout handling for long AI requests
  */
 
-const API_BASE_URL = 'http://localhost:8000';
+// Auto-detect API base URL (works for both local and Vercel)
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : window.location.origin;
 
 class APIClient {
     /**

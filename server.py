@@ -926,7 +926,11 @@ async def generate(request: PromptRequest):
 async def root():
     return FileResponse("frontend/index.html")
 
-app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
+# Mount static files (works differently in Vercel)
+try:
+    app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
+except Exception as e:
+    logger.warning(f"Static files mounting skipped: {e}")
 
 if __name__ == "__main__":
     import uvicorn
